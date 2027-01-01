@@ -91,8 +91,10 @@
       <div class="hero-media">
         {%- assign show_video = false -%}
         {%- if section.settings.media_type == 'video' or section.settings.media_type == blank -%}
-          {%- if section.settings.video_url != blank and section.settings.video_url contains 'dsqxboxoc' == false -%}
-            {%- assign show_video = true -%}
+          {%- if section.settings.video_url != blank -%}
+            {%- unless section.settings.video_url contains 'dsqxboxoc' -%}
+              {%- assign show_video = true -%}
+            {%- endunless -%}
           {%- endif -%}
         {%- endif -%}
 
