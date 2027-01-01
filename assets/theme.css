@@ -9025,26 +9025,53 @@ h1, h2, h3, h4, .font-serif {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 20px;
-  height: 56px;
-  min-width: 130px;
-  background: #FAF7F2;
+  padding: 6px 16px;
+  height: 60px;
+  width: 150px;
+  min-width: 150px;
+  background: #FFFFFF;
   border: 1px solid #EAE3DA;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(31, 22, 16, 0.04);
   flex-shrink: 0;
+  overflow: hidden;
   cursor: default;
   pointer-events: none;
   user-select: none;
 }
 
 .brand-marquee-logo-img {
-  max-height: 36px;
-  max-width: 120px;
+  max-height: 44px;
+  max-width: 124px;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+.brand-logo-card .brand-marquee-logo-img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 124px !important;
+  max-height: 48px !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply;
+}
+
+/* Zoom past excess white padding on 1:1 square logo assets */
+.brand-logo-card img[src*="kerastase-logo"],
+.brand-logo-card img[src*="estee-lauder-logo"],
+.brand-logo-card img[src*="bath-and-body-works-logo"],
+.brand-logo-card img[src*="dot-and-key-logo"],
+.brand-logo-card img[src*="kay-beauty-logo"],
+.brand-logo-card img[src*="loreal-paris-logo"],
+.brand-logo-card img[src*="the-ordinary-logo"],
+.brand-logo-card img[src*="laneige-logo"] {
+  transform: scale(1.65);
+}
+
+.brand-logo-card img[src*="kerastase-logo"] {
+  transform: scale(2.0);
 }
 
 @media (max-width: 767px) {
