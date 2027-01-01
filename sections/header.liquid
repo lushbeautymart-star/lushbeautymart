@@ -277,7 +277,7 @@
 
           <!-- 9. Offers & Deals -->
           <li>
-            <a href="/collections/offers-deals" class="nav-item-link nav-item-offers">
+            <a href="{% if collections['offers-deals'] != blank %}{{ collections['offers-deals'].url }}{% elsif collections['sale'] != blank %}{{ collections['sale'].url }}{% else %}/collections/all{% endif %}" class="nav-item-link nav-item-offers">
               <span>OFFERS</span>
             </a>
           </li>
@@ -453,7 +453,7 @@
 
           <!-- 7. Mobile Offers -->
           <li class="mobile-nav-item">
-            <a href="/collections/offers-deals" class="mobile-nav-link mobile-offers-link" style="color: #B43422; font-weight: 800;">OFFERS & DEALS 🏷️</a>
+            <a href="{% if collections['offers-deals'] != blank %}{{ collections['offers-deals'].url }}{% elsif collections['sale'] != blank %}{{ collections['sale'].url }}{% else %}/collections/all{% endif %}" class="mobile-nav-link mobile-offers-link" style="color: #B43422; font-weight: 800;">OFFERS & DEALS 🏷️</a>
           </li>
 
         </ul>
