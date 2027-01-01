@@ -619,7 +619,7 @@ document.addEventListener('DOMContentLoaded', function() {
         is_approved: true
       };
 
-      fetch(supabaseUrl.replace(//$/, '') + '/rest/v1/product_reviews', {
+      fetch(supabaseUrl.replace(/\/$/, '') + '/rest/v1/product_reviews', {
         method: 'POST',
         headers: {
           'apikey': supabaseKey,
