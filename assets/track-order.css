@@ -1,0 +1,874 @@
+﻿/* ==========================================================================
+   Lush Beauty Mart — Live Track Order Page Styles
+   ========================================================================== */
+
+.lush-track-page-wrap {
+  padding: 40px 0 80px;
+  background: #FAF7F2;
+  min-height: 80vh;
+}
+
+.track-page-container {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+/* 1. Hero Card */
+.track-hero-card {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.track-badge-pill {
+  display: inline-flex;
+  padding: 6px 16px;
+  background: rgba(197, 160, 89, 0.15);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  border-radius: 999px;
+  color: #8B6F3E;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.track-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #1F1610;
+  margin: 0 0 10px;
+  letter-spacing: -0.5px;
+}
+
+.track-page-subtitle {
+  font-size: 0.95rem;
+  color: #6E5E52;
+  line-height: 1.5;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+/* 2. Main Tracking Card */
+.track-card-main {
+  background: #FFFFFF;
+  border: 1.5px solid #EAE3DA;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 10px 35px rgba(31, 22, 16, 0.05);
+  margin-bottom: 36px;
+}
+
+/* Tab Switcher */
+.track-tab-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #FAF7F2;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #EAE3DA;
+  margin-bottom: 24px;
+}
+
+.track-tab-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6E5E52;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.track-tab-btn.active {
+  background: #1F1610;
+  color: #FAF7F2;
+  box-shadow: 0 4px 12px rgba(31, 22, 16, 0.15);
+}
+
+/* Forms */
+.track-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.track-input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.track-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.track-input-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1F1610;
+}
+
+.track-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.track-input-icon {
+  position: absolute;
+  left: 14px;
+  font-size: 1rem;
+  color: #8C7B6E;
+  pointer-events: none;
+}
+
+.track-text-input {
+  width: 100%;
+  padding: 13px 14px 13px 42px;
+  border: 1.5px solid #EAE3DA;
+  border-radius: 10px;
+  background: #FAF7F2;
+  font-size: 0.95rem;
+  color: #1F1610;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.track-text-input:focus {
+  border-color: #C5A059;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2);
+}
+
+.track-input-hint {
+  font-size: 0.74rem;
+  color: #8C7B6E;
+  margin: 4px 0 0;
+}
+
+.btn-track-submit {
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #1F1610 0%, #35261C 100%);
+  color: #FAF7F2;
+  border: 1.5px solid #C5A059;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(31, 22, 16, 0.2);
+  transition: all 0.25s ease;
+  margin-top: 6px;
+}
+
+.btn-track-submit:hover {
+  background: linear-gradient(135deg, #C5A059 0%, #DFBD75 100%);
+  color: #1F1610;
+  border-color: #1F1610;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(197, 160, 89, 0.35);
+}
+
+/* Loading State */
+.track-loading-state {
+  text-align: center;
+  padding: 30px 0 10px;
+}
+
+.track-spinner {
+  width: 38px;
+  height: 38px;
+  border: 3.5px solid #EAE3DA;
+  border-top-color: #C5A059;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: trackSpin 0.8s linear infinite;
+}
+
+@keyframes trackSpin {
+  to { transform: rotate(360deg); }
+}
+
+.track-loading-state p {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #6E5E52;
+}
+
+/* Results Container */
+.track-results-container {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #EAE3DA;
+  animation: trackFadeIn 0.35s ease;
+}
+
+@keyframes trackFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.track-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  background: #FAF7F2;
+  border-radius: 12px;
+  border: 1px solid #EAE3DA;
+  margin-bottom: 20px;
+}
+
+.status-awb-badge {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1F1610;
+}
+
+.status-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: #16A34A;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+/* Timeline Stages */
+.track-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+  position: relative;
+  padding-left: 28px;
+}
+
+.track-timeline-wrap::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  width: 2px;
+  background: #EAE3DA;
+}
+
+.track-stage-row {
+  position: relative;
+  text-align: left;
+}
+
+.stage-dot {
+  position: absolute;
+  left: -28px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid #EAE3DA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-stage-row.completed .stage-dot {
+  background: #16A34A;
+  border-color: #16A34A;
+}
+
+.track-stage-row.current .stage-dot {
+  background: #C5A059;
+  border-color: #1F1610;
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.3);
+}
+
+.stage-info strong {
+  font-size: 0.88rem;
+  color: #1F1610;
+  display: block;
+}
+
+.stage-info span {
+  font-size: 0.78rem;
+  color: #8C7B6E;
+}
+
+.btn-open-shiprocket-live {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 20px;
+  background: #FAF7F2;
+  border: 1.5px solid #1F1610;
+  border-radius: 10px;
+  color: #1F1610;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-decoration: none;
+  margin-top: 14px;
+  transition: all 0.2s ease;
+}
+
+.btn-open-shiprocket-live:hover {
+  background: #1F1610;
+  color: #FAF7F2;
+}
+
+/* 3. Delivery Journey Card */
+.delivery-journey-card {
+  background: #FFFFFF;
+  border: 1.5px solid #EAE3DA;
+  border-radius: 20px;
+  padding: 30px 24px;
+  margin-bottom: 30px;
+}
+
+.journey-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1F1610;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.journey-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+
+.journey-step-item {
+  position: relative;
+  padding: 16px 12px;
+  background: #FAF7F2;
+  border-radius: 12px;
+  border: 1px solid #EAE3DA;
+}
+
+.step-num-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C5A059;
+  color: #1F1610;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-icon {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.journey-step-item h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #1F1610;
+  margin: 0 0 4px;
+}
+
+.journey-step-item p {
+  font-size: 0.72rem;
+  color: #6E5E52;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* 4. Need Help Card */
+.track-help-card {
+  background: linear-gradient(135deg, #1F1610 0%, #35261C 100%);
+  border: 1.5px solid #C5A059;
+  border-radius: 20px;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.help-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.help-icon {
+  font-size: 2.2rem;
+}
+
+.help-text h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FAF7F2;
+  margin: 0 0 4px;
+}
+
+.help-text p {
+  font-size: 0.8rem;
+  color: #D1C5B8;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.btn-track-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: #25D366;
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-track-whatsapp:hover {
+  background: #1EBE5B;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .track-card-main {
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .track-input-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .track-page-title {
+    font-size: 1.7rem;
+  }
+
+  .track-help-card {
+    padding: 20px 16px;
+  }
+
+  .btn-track-whatsapp {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
+/* ==========================================================================
+   Universal Live Shadowfax 360 Order Tracking Modal Popup
+   ========================================================================== */
+.lush-track-modal-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 16px !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+  box-sizing: border-box !important;
+}
+
+.lush-track-modal-overlay.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.track-modal-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(31, 22, 16, 0.75) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.track-modal-card {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 500px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  background: #FAF7F2 !important;
+  border: 1.5px solid #EAE3DA !important;
+  border-radius: 24px !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 35px rgba(197, 160, 89, 0.25) !important;
+  padding: 32px 24px 28px !important;
+  text-align: center !important;
+  transform: scale(0.92) translateY(20px) !important;
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  box-sizing: border-box !important;
+}
+
+.lush-track-modal-overlay.active .track-modal-card {
+  transform: scale(1) translateY(0) !important;
+}
+
+.btn-close-track-modal {
+  position: absolute !important;
+  top: 14px !important;
+  right: 14px !important;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EAE3DA !important;
+  color: #6E5E52 !important;
+  font-size: 1.5rem !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  z-index: 10 !important;
+}
+
+.btn-close-track-modal:hover {
+  background: #1F1610 !important;
+  color: #FFFFFF !important;
+}
+
+.track-modal-badge {
+  display: inline-block !important;
+  background: rgba(197, 160, 89, 0.15) !important;
+  color: #C5A059 !important;
+  border: 1px solid rgba(197, 160, 89, 0.4) !important;
+  padding: 5px 14px !important;
+  border-radius: 999px !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  margin-bottom: 10px !important;
+}
+
+.track-modal-title {
+  font-family: var(--font-serif) !important;
+  font-size: 1.5rem !important;
+  font-weight: 800 !important;
+  color: #1F1610 !important;
+  margin: 0 0 6px !important;
+}
+
+.track-modal-subtitle {
+  font-size: 0.82rem !important;
+  color: #6E5E52 !important;
+  line-height: 1.4 !important;
+  margin: 0 auto 20px !important;
+  max-width: 400px !important;
+}
+
+.track-modal-tabs {
+  display: flex !important;
+  background: rgba(31, 22, 16, 0.06) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+  margin-bottom: 20px !important;
+  gap: 6px !important;
+}
+
+.track-modal-tab-btn {
+  flex: 1 !important;
+  padding: 9px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 9px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #6E5E52 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.track-modal-tab-btn.active {
+  background: #FFFFFF !important;
+  color: #1F1610 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.track-modal-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #EAE3DA !important;
+  border-radius: 12px !important;
+  padding: 4px 14px !important;
+  margin-bottom: 14px !important;
+  transition: all 0.25s ease !important;
+}
+
+.track-modal-input-wrap:focus-within {
+  border-color: #C5A059 !important;
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.2) !important;
+}
+
+.track-modal-input-icon {
+  font-size: 1.1rem !important;
+  margin-right: 10px !important;
+}
+
+.track-modal-input {
+  flex: 1 !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 10px 0 !important;
+  font-size: 0.9rem !important;
+  outline: none !important;
+  font-family: inherit !important;
+  color: #1F1610 !important;
+}
+
+.btn-track-modal-submit {
+  width: 100% !important;
+  background: linear-gradient(135deg, #1F1610, #3D2D20) !important;
+  color: #FAF7F2 !important;
+  border: 1.5px solid #C5A059 !important;
+  padding: 13px 20px !important;
+  border-radius: 12px !important;
+  font-size: 0.88rem !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-track-modal-submit:hover {
+  background: linear-gradient(135deg, #C5A059, #DFBD75) !important;
+  color: #1F1610 !important;
+  transform: translateY(-1px) !important;
+}
+
+.track-modal-footer {
+  margin-top: 18px !important;
+  font-size: 0.76rem !important;
+  color: #8C7B6E !important;
+}
+
+.track-modal-footer a {
+  color: #0F7A42 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+
+/* ==========================================================================
+   Embedded Official Shadowfax Live Portal Styles
+   ========================================================================== */
+.track-modal-card-embedded {
+  max-width: 580px !important;
+  padding: 24px 18px 20px !important;
+}
+
+.shadowfax-embedded-container {
+  width: 100% !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #EAE3DA !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+  margin-top: 12px !important;
+  box-sizing: border-box !important;
+}
+
+.shadowfax-frame-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 16px !important;
+  background: #FAF7F2 !important;
+  border-bottom: 1px solid #EAE3DA !important;
+}
+
+.shadowfax-brand-pill {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  font-size: 0.8rem !important;
+  font-weight: 800 !important;
+  color: #1F1610 !important;
+}
+
+.shadowfax-brand-pill img {
+  height: 24px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+
+.btn-open-external-shadowfax {
+  font-size: 0.74rem !important;
+  font-weight: 800 !important;
+  color: #C5A059 !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #EAE3DA !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-open-external-shadowfax:hover {
+  background: #1F1610 !important;
+  color: #FAF7F2 !important;
+  border-color: #1F1610 !important;
+}
+
+.shadowfax-track-iframe {
+  width: 100% !important;
+  height: 490px !important;
+  border: none !important;
+  display: block !important;
+  background: #FFFFFF !important;
+}
+
+@media (max-width: 640px) {
+  .track-modal-card-embedded {
+    max-width: 100% !important;
+    padding: 20px 12px 16px !important;
+    border-radius: 18px !important;
+  }
+
+  .shadowfax-track-iframe {
+    height: 440px !important;
+  }
+}
+
+
+/* ==========================================================================
+   MODAL DISPLAY OVERRIDE (Zero Ghost Clicks & 100% Instant View)
+   ========================================================================== */
+.lush-track-modal-overlay {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000000 !important;
+}
+
+.lush-track-modal-overlay.active {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+
+/* ==========================================================================
+   FULL LUXURY BOTTOM SHEET: SHADOWFAX TRACKER POPUP ON MOBILE
+   ========================================================================== */
+@media (max-width: 767px) {
+  .lush-track-modal-overlay {
+    padding: 0 !important;
+    align-items: flex-end !important;
+    justify-content: center !important;
+  }
+
+  .track-modal-card,
+  .track-modal-card-embedded {
+    width: 100% !important;
+    max-width: 100vw !important;
+    height: 92vh !important;
+    max-height: 92vh !important;
+    border-radius: 26px 26px 0 0 !important;
+    padding: 24px 16px calc(65px + max(10px, env(safe-area-inset-bottom, 0px))) !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    box-shadow: 0 -15px 50px rgba(0, 0, 0, 0.5) !important;
+    transform: translateY(100%) !important;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+
+  .lush-track-modal-overlay.active .track-modal-card,
+  .lush-track-modal-overlay.active .track-modal-card-embedded {
+    transform: translateY(0) !important;
+  }
+
+  .btn-close-track-modal {
+    top: 14px !important;
+    right: 16px !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.4rem !important;
+  }
+
+  .track-modal-title {
+    font-size: 1.4rem !important;
+    margin: 4px 0 6px !important;
+  }
+
+  .track-modal-subtitle {
+    font-size: 0.8rem !important;
+    margin-bottom: 12px !important;
+  }
+
+  .shadowfax-embedded-container {
+    margin-top: 10px !important;
+    border-radius: 16px !important;
+  }
+
+  /* Full spacious height for live tracking iframe */
+  .shadowfax-track-iframe {
+    width: 100% !important;
+    height: calc(92vh - 240px) !important;
+    min-height: 480px !important;
+    display: block !important;
+  }
+
+  .shadowfax-frame-header {
+    padding: 10px 14px !important;
+  }
+
+  .shadowfax-brand-pill {
+    font-size: 0.82rem !important;
+  }
+
+  .shadowfax-brand-pill img {
+    height: 22px !important;
+  }
+
+  .btn-open-external-shadowfax {
+    font-size: 0.74rem !important;
+    padding: 5px 10px !important;
+  }
+}
