@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "brands_directory": {
+      "type": "brands-directory",
+      "settings": {}
+    },
+    "main_list_collections": {
+      "type": "main-list-collections",
+      "settings": {}
+    }
+  },
+  "order": [
+    "brands_directory",
+    "main_list_collections"
+  ]
+}

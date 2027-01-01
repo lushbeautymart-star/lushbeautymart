@@ -1,0 +1,852 @@
+{% comment %}
+  Lush Beauty Mart — Nykaa Luxe Style "Brand Spotlight Carousel" Section
+  Showcases top authorized brand partners with guaranteed authentic local vector/PNG logos
+{% endcomment %}
+
+<style>
+.brand-card-logo,
+.brand-logo-area img,
+.brand-logo-area svg {
+  max-height: 46px !important;
+  max-width: 130px !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.brand-logo-area {
+  margin: 10px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 50px !important;
+  width: 100% !important;
+}
+</style>
+
+<section class="lush-brands-section" id="BrandSpotlightSection">
+  <div class="page-width brands-container">
+    <!-- Header -->
+    <div class="section-header-center">
+      {%- if section.settings.badge != blank -%}
+        <span class="brand-badge-pill">{{ section.settings.badge }}</span>
+      {%- endif -%}
+      <h2 class="brand-section-title">{{ section.settings.title | default: 'Featured Brand Spotlight' }}</h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="brand-section-subtitle">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Brands Carousel Track -->
+    <div class="brands-carousel-wrap">
+      <div class="brands-track-container" data-brand-track>
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            <a
+              href="{{ block.settings.link | default: '/collections/all' }}"
+              class="brand-card-item"
+              {{ block.shopify_attributes }}
+            >
+              <div class="brand-verified-pill">
+                <span class="verified-check">✓</span>
+                <span>AUTHORIZED STORE</span>
+              </div>
+
+              <div class="brand-logo-area">
+                {%- if block.settings.image != blank -%}
+                  <img
+                    src="{{ block.settings.image | image_url: width: 280 }}"
+                    alt="{{ block.settings.title | escape }}"
+                    class="brand-card-logo"
+                    width="140"
+                    height="60"
+                    loading="lazy"
+                  >
+                {%- elsif block.settings.brand_image != blank -%}
+                  {%- if block.settings.brand_image.src -%}
+                    <img
+                      src="{{ block.settings.brand_image | image_url: width: 280 }}"
+                      alt="{{ block.settings.title | escape }}"
+                      class="brand-card-logo"
+                      width="140"
+                      height="60"
+                      loading="lazy"
+                    >
+                  {%- elsif block.settings.brand_image contains '/' -%}
+                    <img
+                      src="{{ block.settings.brand_image }}"
+                      alt="{{ block.settings.title | escape }}"
+                      class="brand-card-logo"
+                      width="140"
+                      height="60"
+                      loading="lazy"
+                    >
+                  {%- else -%}
+                    <img
+                      src="{{ block.settings.brand_image | asset_url }}"
+                      alt="{{ block.settings.title | escape }}"
+                      class="brand-card-logo"
+                      width="140"
+                      height="60"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                {%- else -%}
+                  {% render 'brand-logo', brand: block.settings.title, class: 'brand-card-logo' %}
+                {%- endif -%}
+              </div>
+
+              <div class="brand-offer-tag">
+                <span>{{ block.settings.offer_tag | default: 'Up to 25% OFF' }}</span>
+              </div>
+
+              <span class="brand-explore-btn">
+                <span>Shop Collection</span>
+                <span>→</span>
+              </span>
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <!-- Default Top Brands with Authentic Visual Logos -->
+          <a href="{% if collections['skin1004'] != blank %}{{ collections['skin1004'].url }}{% else %}/collections/all?filter.p.vendor=SKIN1004{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'skin1004', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Flat 20% OFF · K-Beauty</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['skin-cottage'] != blank %}{{ collections['skin-cottage'].url }}{% else %}/collections/all?filter.p.vendor=Skin+Cottage{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'skin-cottage', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Flat 15% OFF · Body Care</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['rasasi'] != blank %}{{ collections['rasasi'].url }}{% else %}/collections/all?filter.p.vendor=Rasasi{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'rasasi', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Dubai Luxury Fragrances</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['possibility'] != blank %}{{ collections['possibility'].url }}{% else %}/collections/all?filter.p.vendor=Possibility{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'possibility', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Gourmet 3-in-1 Crème</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['syoss'] != blank %}{{ collections['syoss'].url }}{% else %}/collections/all?filter.p.vendor=Syoss{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'syoss', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Japanese Salon Keratin</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['gliss'] != blank %}{{ collections['gliss'].url }}{% else %}/collections/all?filter.p.vendor=Gliss{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'gliss', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Schwarzkopf Hair Repair</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['gucci'] != blank %}{{ collections['gucci'].url }}{% else %}/collections/all?filter.p.vendor=Gucci{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'gucci', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Italian Haute Perfumery</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['gissah'] != blank %}{{ collections['gissah'].url }}{% else %}/collections/all?filter.p.vendor=Gissah{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'gissah', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Kuwaiti Parfumerie</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['marquis'] != blank %}{{ collections['marquis'].url }}{% else %}/collections/all?filter.p.vendor=Marquis{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'marquis', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>French Paris Classics</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['calvin-klein'] != blank %}{{ collections['calvin-klein'].url }}{% else %}/collections/all?filter.p.vendor=Calvin+Klein{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'calvin-klein', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>New York Designer Icons</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['guess'] != blank %}{{ collections['guess'].url }}{% else %}/collections/all?filter.p.vendor=Guess{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'guess', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>California Glamour</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['royale'] != blank %}{{ collections['royale'].url }}{% else %}/collections/all?filter.p.vendor=Royale{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'royale', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Cult Classic Perfumes</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['versace'] != blank %}{{ collections['versace'].url }}{% else %}/collections/all?filter.p.vendor=Versace{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'versace', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Milano Haute Perfumery</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['nivea'] != blank %}{{ collections['nivea'].url }}{% else %}/collections/all?filter.p.vendor=Nivea{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'nivea', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>German Skincare Care</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['himalaya'] != blank %}{{ collections['himalaya'].url }}{% else %}/collections/all?filter.p.vendor=Himalaya{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'himalaya', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Since 1930 Herbal Care</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['yardley'] != blank %}{{ collections['yardley'].url }}{% else %}/collections/all?filter.p.vendor=Yardley{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'yardley', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>British Royal Perfumery</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['boroplus'] != blank %}{{ collections['boroplus'].url }}{% else %}/collections/all?filter.p.vendor=BoroPlus{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'boroplus', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>India's #1 Antiseptic Care</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['cadbury'] != blank %}{{ collections['cadbury'].url }}{% else %}/collections/all?filter.p.vendor=Cadbury{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'cadbury', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Celebrations & Gifting</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['dot-and-key'] != blank %}{{ collections['dot-and-key'].url }}{% else %}/collections/all?filter.p.vendor=Dot+%26+Key{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'dot-and-key', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Up to 20% OFF · Fruit Actives</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['kay-beauty'] != blank %}{{ collections['kay-beauty'].url }}{% else %}/collections/all?filter.p.vendor=Kay+Beauty{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'kay-beauty', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Katrina's High Glamour</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['lakme'] != blank %}{{ collections['lakme'].url }}{% else %}/collections/all?filter.p.vendor=Lakme{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'lakme', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Indian Iconic Runway Beauty</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['loreal-professionnel'] != blank %}{{ collections['loreal-professionnel'].url }}{% else %}/collections/all?filter.p.vendor=L'Oreal+Professionnel{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'loreal-professionnel', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Salon Exclusive Hair Care</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['minimalist'] != blank %}{{ collections['minimalist'].url }}{% else %}/collections/all?filter.p.vendor=Minimalist{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'minimalist', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Clean Active Science</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['cetaphil'] != blank %}{{ collections['cetaphil'].url }}{% else %}/collections/all?filter.p.vendor=Cetaphil{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'cetaphil', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>#1 Dermatologist Recommended</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['mac'] != blank %}{{ collections['mac'].url }}{% else %}/collections/all?filter.p.vendor=M%C2%B7A%C2%B7C{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'mac', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>All Ages, All Races, All Sexes</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['loreal-paris'] != blank %}{{ collections['loreal-paris'].url }}{% else %}/collections/all?filter.p.vendor=L'Oreal+Paris{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'loreal-paris', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Because You're Worth It</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['elf'] != blank %}{{ collections['elf'].url }}{% else %}/collections/all?filter.p.vendor=e.l.f.{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'elf', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>100% Vegan & Cruelty Free</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['the-ordinary'] != blank %}{{ collections['the-ordinary'].url }}{% else %}/collections/all?filter.p.vendor=The+Ordinary{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'the-ordinary', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Clinical Formulations</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['laneige'] != blank %}{{ collections['laneige'].url }}{% else %}/collections/all?filter.p.vendor=Laneige{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'laneige', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Sleeping Mask & Lip Glow</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['charlotte-tilbury'] != blank %}{{ collections['charlotte-tilbury'].url }}{% else %}/collections/all?filter.p.vendor=Charlotte+Tilbury{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'charlotte-tilbury', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Hollywood Flawless Glow</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['dove'] != blank %}{{ collections['dove'].url }}{% else %}/collections/all?filter.p.vendor=Dove{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'dove', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>1/4 Moisturizing Cream</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['kerastase'] != blank %}{{ collections['kerastase'].url }}{% else %}/collections/all?filter.p.vendor=Kerastase{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'kerastase', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Luxury Parisian Haircare</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['estee-lauder'] != blank %}{{ collections['estee-lauder'].url }}{% else %}/collections/all?filter.p.vendor=Estee+Lauder{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'estee-lauder', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Advanced Night Repair</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['love-beauty-planet'] != blank %}{{ collections['love-beauty-planet'].url }}{% else %}/collections/all?filter.p.vendor=Love+Beauty+%26+Planet{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'love-beauty-planet', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Eco-Ethical Pure Beauty</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['bath-and-body-works'] != blank %}{{ collections['bath-and-body-works'].url }}{% else %}/collections/all?filter.p.vendor=Bath+%26+Body+Works{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'bath-and-body-works', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Signature Mists & Lotions</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['3q-beauty'] != blank %}{{ collections['3q-beauty'].url }}{% else %}/collections/all?filter.p.vendor=3Q+Beauty{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: '3q-beauty', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Vibrant Colors & Palettes</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+          <a href="{% if collections['vgr'] != blank %}{{ collections['vgr'].url }}{% else %}/collections/all?filter.p.vendor=VGR{% endif %}" class="brand-card-item">
+            <div class="brand-verified-pill"><span class="verified-check">✓</span><span>AUTHORIZED</span></div>
+            <div class="brand-logo-area">
+              {% render 'brand-logo', brand: 'vgr', class: 'brand-card-logo' %}
+            </div>
+            <div class="brand-offer-tag"><span>Precision Salon Grooming</span></div>
+            <span class="brand-explore-btn"><span>Shop Collection</span><span>→</span></span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- View All Brands Directory CTA Button -->
+    <div style="text-align: center; margin-top: 28px;">
+      <a href="/collections" class="btn-hero-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px; text-decoration: none;">
+        <span>👑 Explore All Authorized Brands (A–Z)</span>
+        <span>→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Logo Carousel / Spotlight",
+  "settings": [
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge Text",
+      "default": "🌟 100% GENUINE PARTNERS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Official Brand Spotlight"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Sourced directly from certified brand distributors and stocked in our Nagpur Showroom."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand_card",
+      "name": "Brand Logo Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Brand Logo Image (Upload/Select)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Brand Name",
+          "default": "Skin Cottage"
+        },
+        {
+          "type": "text",
+          "id": "brand_image",
+          "label": "Brand Logo Image URL (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "offer_tag",
+          "label": "Promotional Tag",
+          "default": "Up to 20% OFF"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Brand Collection Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Spotlight Carousel",
+      "blocks": [
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "SKIN1004 Centella",
+            "brand_image": "skin1004-centella-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=SKIN1004+Centella"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Skin Cottage",
+            "brand_image": "skin-cottage-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Skin+Cottage"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Rasasi",
+            "brand_image": "rasasi-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Rasasi"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Possibility",
+            "brand_image": "possibility-logo.svg",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Possibility"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Syoss",
+            "brand_image": "syoss-logo.svg",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Syoss"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Gliss",
+            "brand_image": "gliss-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Gliss"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Gucci",
+            "brand_image": "gucci-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Gucci"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Gissah",
+            "brand_image": "gissah-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Gissah"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Marquis",
+            "brand_image": "marquis-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Marquis"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Calvin Klein",
+            "brand_image": "calvin-klein-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Calvin+Klein"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Guess",
+            "brand_image": "guess-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Guess"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Royale",
+            "brand_image": "royale-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Royale"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Versace",
+            "brand_image": "versace-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Versace"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Nivea",
+            "brand_image": "nivea-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Nivea"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Himalaya",
+            "brand_image": "himalaya-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Himalaya"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Yardley London",
+            "brand_image": "yardley-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Yardley+London"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "BoroPlus",
+            "brand_image": "boroplus-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=BoroPlus"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Cadbury",
+            "brand_image": "cadbury-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Cadbury"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Dot & Key",
+            "brand_image": "dot-and-key-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Dot+%26+Key"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Kay Beauty",
+            "brand_image": "kay-beauty-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Kay+Beauty"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Lakme",
+            "brand_image": "lakme-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Lakme"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "L'Oreal Professionnel",
+            "brand_image": "loreal-pro-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=L'Oreal+Professionnel"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Minimalist",
+            "brand_image": "minimalist-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Minimalist"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Cetaphil",
+            "brand_image": "cetaphil-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Cetaphil"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "M·A·C",
+            "brand_image": "mac-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=M%C2%B7A%C2%B7C"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "L'Oreal Paris",
+            "brand_image": "loreal-paris-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=L'Oreal+Paris"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "e.l.f.",
+            "brand_image": "elf-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=e.l.f."
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "The Ordinary",
+            "brand_image": "the-ordinary-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=The+Ordinary"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Laneige",
+            "brand_image": "laneige-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Laneige"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Charlotte Tilbury",
+            "brand_image": "charlotte-tilbury-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Charlotte+Tilbury"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Dove",
+            "brand_image": "dove-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Dove"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Kerastase",
+            "brand_image": "kerastase-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Kerastase"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Estee Lauder",
+            "brand_image": "estee-lauder-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Estee+Lauder"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Love Beauty & Planet",
+            "brand_image": "love-beauty-planet-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Love+Beauty+%26+Planet"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Bath & Body Works",
+            "brand_image": "bath-and-body-works-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=Bath+%26+Body+Works"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "3Q Beauty",
+            "brand_image": "3q-beauty-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=3Q+Beauty"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "VGR",
+            "brand_image": "vgr-logo.png",
+            "offer_tag": "Up to 20% OFF",
+            "link": "/collections/all?filter.p.vendor=VGR"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Hamidi",
+            "brand_image": "hamidi-logo.svg",
+            "offer_tag": "Dubai Luxury Oud & Musk",
+            "link": "/collections/all?filter.p.vendor=Hamidi"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Neutrogena",
+            "brand_image": "neutrogena-logo.svg",
+            "offer_tag": "Dermatologist Recommended",
+            "link": "/collections/all?filter.p.vendor=Neutrogena"
+          }
+        },
+        {
+          "type": "brand_card",
+          "settings": {
+            "title": "Sanfe",
+            "brand_image": "sanfe-logo.png",
+            "offer_tag": "Body De-Tan & Intimate Care",
+            "link": "/collections/all?filter.p.vendor=Sanfe"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

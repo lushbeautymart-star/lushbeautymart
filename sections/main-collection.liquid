@@ -1,0 +1,1171 @@
+<section class="lush-collection-section">
+  {%- assign is_skin_cottage = false -%}
+  {%- assign col_title_down = collection.title | downcase -%}
+  {%- assign col_handle_down = collection.handle | downcase -%}
+  {%- if col_handle_down contains 'skin-cottage' or col_handle_down contains 'skincottage' or col_handle_down contains 'skin_cottage' or col_title_down contains 'skin cottage' or canonical_url contains 'skin-cottage' or canonical_url contains 'Skin+Cottage' or canonical_url contains 'Skin%20Cottage' or canonical_url contains 'Skin+cottage' or canonical_url contains 'skincottage' or request.path contains 'skin-cottage' or request.path contains 'skincottage' -%}
+    {%- assign is_skin_cottage = true -%}
+  {%- endif -%}
+
+  {%- assign is_syoss = false -%}
+  {%- if collection.handle == 'syoss' or collection.title contains 'Syoss' or collection.title contains 'syoss' or canonical_url contains 'syoss' or canonical_url contains 'Syoss' -%}
+    {%- assign is_syoss = true -%}
+  {%- endif -%}
+
+  {%- assign is_gliss = false -%}
+  {%- if col_handle_down contains 'gliss' or col_title_down contains 'gliss' or canonical_url contains 'gliss' or canonical_url contains 'Gliss' or request.path contains 'gliss' -%}
+    {%- assign is_gliss = true -%}
+  {%- endif -%}
+
+  {%- assign is_rasasi = false -%}
+  {%- if col_handle_down contains 'rasasi' or col_title_down contains 'rasasi' or canonical_url contains 'rasasi' or canonical_url contains 'Rasasi' or request.path contains 'rasasi' -%}
+    {%- assign is_rasasi = true -%}
+  {%- endif -%}
+
+        {%- assign is_versace = false -%}
+  {%- if col_handle_down contains 'versace' or col_title_down contains 'versace' or canonical_url contains 'versace' or canonical_url contains 'Versace' or request.path contains 'versace' or request.path contains 'Versace' -%}
+    {%- assign is_versace = true -%}
+  {%- endif -%}
+
+  {%- assign is_nivea = false -%}
+  {%- if col_handle_down contains 'nivea' or col_title_down contains 'nivea' or canonical_url contains 'nivea' or canonical_url contains 'Nivea' or request.path contains 'nivea' or request.path contains 'Nivea' -%}
+    {%- assign is_nivea = true -%}
+  {%- endif -%}
+
+  {%- assign is_sanfe = false -%}
+  {%- if col_handle_down contains 'sanfe' or col_title_down contains 'sanfe' or canonical_url contains 'sanfe' or canonical_url contains 'Sanfe' or request.path contains 'sanfe' or request.path contains 'Sanfe' -%}
+    {%- assign is_sanfe = true -%}
+  {%- endif -%}
+
+  {%- assign is_neutrogena = false -%}
+  {%- if col_handle_down contains 'neutrogena' or col_title_down contains 'neutrogena' or canonical_url contains 'neutrogena' or canonical_url contains 'Neutrogena' or request.path contains 'neutrogena' or request.path contains 'Neutrogena' or col_handle_down contains 'nuetrogena' or col_title_down contains 'nuetrogena' -%}
+    {%- assign is_neutrogena = true -%}
+  {%- endif -%}
+
+  {%- assign is_hamidi = false -%}
+  {%- if col_handle_down contains 'hamidi' or col_title_down contains 'hamidi' or canonical_url contains 'hamidi' or canonical_url contains 'Hamidi' or request.path contains 'hamidi' or request.path contains 'Hamidi' or col_handle_down contains 'armaf' or col_title_down contains 'armaf' -%}
+    {%- assign is_hamidi = true -%}
+  {%- endif -%}
+
+  {%- assign is_himalaya = false -%}
+  {%- if col_handle_down contains 'himalaya' or col_title_down contains 'himalaya' or canonical_url contains 'himalaya' or canonical_url contains 'Himalaya' or request.path contains 'himalaya' or request.path contains 'Himalaya' -%}
+    {%- assign is_himalaya = true -%}
+  {%- endif -%}
+
+  {%- assign is_yardley = false -%}
+  {%- if col_handle_down contains 'yardley' or col_title_down contains 'yardley' or canonical_url contains 'yardley' or canonical_url contains 'Yardley' or request.path contains 'yardley' or request.path contains 'Yardley' -%}
+    {%- assign is_yardley = true -%}
+  {%- endif -%}
+
+  {%- assign is_boroplus = false -%}
+  {%- if col_handle_down contains 'boroplus' or col_title_down contains 'boroplus' or canonical_url contains 'boroplus' or canonical_url contains 'BoroPlus' or request.path contains 'boroplus' or request.path contains 'BoroPlus' -%}
+    {%- assign is_boroplus = true -%}
+  {%- endif -%}
+
+  {%- assign is_cadbury = false -%}
+  {%- if col_handle_down contains 'cadbury' or col_title_down contains 'cadbury' or canonical_url contains 'cadbury' or canonical_url contains 'Cadbury' or request.path contains 'cadbury' or request.path contains 'Cadbury' -%}
+    {%- assign is_cadbury = true -%}
+  {%- endif -%}
+
+
+  {%- assign is_gissah = false -%}
+  {%- if col_handle_down contains 'gissah' or col_title_down contains 'gissah' or canonical_url contains 'gissah' or canonical_url contains 'Gissah' or request.path contains 'gissah' or request.path contains 'Gissah' -%}
+    {%- assign is_gissah = true -%}
+  {%- endif -%}
+
+  {%- assign is_marquis = false -%}
+  {%- if col_handle_down contains 'marquis' or col_title_down contains 'marquis' or canonical_url contains 'marquis' or canonical_url contains 'Marquis' or request.path contains 'marquis' or request.path contains 'Marquis' -%}
+    {%- assign is_marquis = true -%}
+  {%- endif -%}
+
+  {%- assign is_calvin_klein = false -%}
+  {%- if col_handle_down contains 'calvin' or col_handle_down contains 'kelvin' or col_title_down contains 'calvin' or col_title_down contains 'kelvin' or canonical_url contains 'calvin' or canonical_url contains 'Calvin' or canonical_url contains 'kelvin' or canonical_url contains 'Kelvin' or request.path contains 'calvin' or request.path contains 'Calvin' -%}
+    {%- assign is_calvin_klein = true -%}
+  {%- endif -%}
+
+  {%- assign is_guess = false -%}
+  {%- if col_handle_down contains 'guess' or col_title_down contains 'guess' or canonical_url contains 'guess' or canonical_url contains 'Guess' or request.path contains 'guess' or request.path contains 'Guess' -%}
+    {%- assign is_guess = true -%}
+  {%- endif -%}
+
+  {%- assign is_royale = false -%}
+  {%- if col_handle_down contains 'royale' or col_title_down contains 'royale' or canonical_url contains 'royale' or canonical_url contains 'Royale' or request.path contains 'royale' or request.path contains 'Royale' -%}
+    {%- assign is_royale = true -%}
+  {%- endif -%}
+
+  {%- assign is_gucci = false -%}
+  {%- if col_handle_down contains 'gucci' or col_title_down contains 'gucci' or canonical_url contains 'gucci' or canonical_url contains 'Gucci' or request.path contains 'gucci' or request.path contains 'Gucci' -%}
+    {%- assign is_gucci = true -%}
+  {%- endif -%}
+
+  {%- assign is_3q_beauty = false -%}
+  {%- if col_handle_down contains '3q' or col_title_down contains '3q' or canonical_url contains '3q' or canonical_url contains '3Q' or request.path contains '3q' or request.path contains '3Q' -%}
+    {%- assign is_3q_beauty = true -%}
+  {%- endif -%}
+
+  <div class="page-width">
+    <!-- Dedicated Brand Collection Hero Banner -->
+    {%- if is_skin_cottage and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-skin-cottage" style="background: linear-gradient(135deg, #11382C 0%, #1B4D3E 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #2D6A4F; box-shadow: 0 8px 24px rgba(17, 56, 44, 0.18);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'skin-cottage-logo.png' | asset_url }}" alt="Skin Cottage Luxury Botanical Care - Malaysia" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #D8F3DC; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Malaysian Luxury Botanical Body Care · Enriched with Natural Fruit Extracts, Vitamin E &amp; pH 5.5 Formula · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_syoss and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-syoss" style="background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #333333; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+        <div style="display:flex; justify-content:center; margin-bottom:12px;">
+          <img src="{{ 'syoss-logo.svg' | asset_url }}" alt="Syoss Professional Performance - Japan 1977" style="max-height: 56px; max-width: 220px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.92rem; color: #E5E5E5; font-weight: 600; letter-spacing: 0.4px; max-width: 650px;">
+          Japanese Salon Professional Performance Haircare · Est. Osaka, Japan 1977 · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_gliss and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-gliss" style="background: linear-gradient(135deg, #141414 0%, #261E16 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #E5A93C; box-shadow: 0 8px 24px rgba(0,0,0,0.22);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'gliss-logo.png' | asset_url }}" alt="Schwarzkopf Gliss Hair Repair - Liquid Keratin" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #F5EBE0; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Schwarzkopf Hair Repair · Powered by Liquid Keratin &amp; Deep Cellular Hair Science · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_rasasi and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-rasasi" style="background: linear-gradient(135deg, #120E0A 0%, #291F12 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #C5A059; box-shadow: 0 8px 24px rgba(0,0,0,0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'rasasi-logo.png' | asset_url }}" alt="Rasasi Parfums Dubai - Luxury Fragrances" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #F5E8D0; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Dubai Luxury Fine Perfumery · Iconic Cult Classics (Hawas, Shuhrah, Daarej) · 100% Authentic Stock
+        </p>
+      </div>
+                {%- elsif is_versace and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-versace" style="background: linear-gradient(135deg, #0B132B 0%, #152238 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D4AF37; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.18);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'versace-logo.png' | asset_url }}" alt="Versace Milano Haute Parfums" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Italian Haute Couture Perfumery Milano · Cult Masterpieces (Eros, Dylan Blue, Bright Crystal, Crystal Noir) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_nivea and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-nivea" style="background: linear-gradient(135deg, #002B7F 0%, #0040B8 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #8BB8FF; box-shadow: 0 8px 24px rgba(0, 43, 127, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'nivea-logo.png' | asset_url }}" alt="Nivea Dermatological Skincare Hamburg" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #E3EFFF; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          World's #1 Trusted Dermatological Skincare · Iconic Deep Moisture Care (Nivea Crème, Nivea Soft, Body Milk) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_sanfe and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-sanfe" style="background: linear-gradient(135deg, #4A0E2E 0%, #7B1E4E 50%, #2B071B 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #F472B6; box-shadow: 0 8px 24px rgba(244, 114, 182, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'sanfe-logo.png' | asset_url }}" alt="Sanfe Body Care &amp; Intimate Wellness" style="max-height: 55px; max-width: 220px; width: auto; height: auto; background: #FFFFFF; padding: 6px 16px; border-radius: 8px;" loading="eager" onerror="this.onerror=null; this.src='{{ 'sanfe-logo.svg' | asset_url }}';">
+        </div>
+        <span class="collection-brand-badge" style="background: rgba(74, 14, 46, 0.9); border: 1px solid #F472B6; color: #FCE7F3;">
+          ✨ REVOLUTIONARY BODY DE-TAN &amp; INTIMATE WELLNESS
+        </span>
+        <h1 class="collection-brand-title" style="color: #FFFFFF; margin-top: 10px;">{{ collection.title }}</h1>
+        <p class="collection-brand-tagline" style="color: #FDF2F8; max-width: 650px; margin: 8px auto 0; font-size: 0.95rem;">
+          DailyLite Glycolic Acid de-tan body lotions, Instalite instant tan removal creams &amp; targeted intimate skincare.
+        </p>
+      </div>
+    {%- elsif is_neutrogena and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-neutrogena" style="background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #0F172A 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #38BDF8; box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'neutrogena-logo.svg' | asset_url }}" alt="Neutrogena Dermatological Skincare" style="max-height: 60px; max-width: 240px; width: auto; height: auto; background: #FFFFFF; padding: 6px 14px; border-radius: 8px;" loading="eager">
+        </div>
+        <span class="collection-brand-badge" style="background: rgba(15, 23, 42, 0.9); border: 1px solid #38BDF8; color: #7DD3FC;">
+          🔬 #1 DERMATOLOGIST RECOMMENDED SKINCARE BRAND
+        </span>
+        <h1 class="collection-brand-title" style="color: #FFFFFF; margin-top: 10px;">{{ collection.title }}</h1>
+        <p class="collection-brand-tagline" style="color: #E0F2FE; max-width: 650px; margin: 8px auto 0; font-size: 0.95rem;">
+          Hydro Boost Hyaluronic Acid gels, Ultra Gentle daily moisturizers, Deep Clean clarifying face washes &amp; Ultra Sheer Dry-Touch sunscreens.
+        </p>
+      </div>
+    {%- elsif is_hamidi and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-hamidi" style="background: linear-gradient(135deg, #1A120B 0%, #3C2A21 50%, #201610 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D4AF37; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'hamidi-logo.svg' | asset_url }}" alt="Hamidi Luxury Oud &amp; Perfumes by Armaf" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <span class="collection-brand-badge" style="background: rgba(26, 18, 11, 0.9); border: 1px solid #D4AF37; color: #F5D061;">
+          👑 DUBAI LUXURY OUD &amp; ORIENTAL PERFUMERY BY ARMAF
+        </span>
+        <h1 class="collection-brand-title" style="color: #FFFFFF; margin-top: 10px;">{{ collection.title }}</h1>
+        <p class="collection-brand-tagline" style="color: #FAF0E4; max-width: 650px; margin: 8px auto 0; font-size: 0.95rem;">
+          Regal agarwood accords, velvety white musk body care, alcohol-free Arabian attars &amp; long-lasting oriental sillage.
+        </p>
+      </div>
+    {%- elsif is_himalaya and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-himalaya" style="background: linear-gradient(135deg, #0A3622 0%, #1B4D3E 50%, #2D6A4F 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #52B788; box-shadow: 0 8px 24px rgba(10, 54, 34, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'himalaya-logo.png' | asset_url }}" alt="Himalaya Wellness Since 1930" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+
+    {%- elsif is_yardley and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-yardley" style="background: linear-gradient(135deg, #0D1B2A 0%, #1B263B 50%, #415A77 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D4AF37; box-shadow: 0 8px 24px rgba(13, 27, 42, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'yardley-logo.png' | asset_url }}" alt="Yardley London Luxury Perfumery" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Est. 1770 London · Royal Warrant Perfumery · Iconic English Lavender, Rose &amp; Gentleman Colognes · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_boroplus and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-boroplus" style="background: linear-gradient(135deg, #0E3B24 0%, #175334 50%, #28724D 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #E09F3E; box-shadow: 0 8px 24px rgba(14, 59, 36, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'boroplus-logo.png' | asset_url }}" alt="BoroPlus Ayurvedic Antiseptic Care" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #D8F3DC; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          India's #1 Ayurvedic Antiseptic Brand · Nature's Shield 24H Protection · Doodh Kesar &amp; Aloe Vera Care · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_cadbury and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-cadbury" style="background: linear-gradient(135deg, #2D1457 0%, #3F1575 50%, #571C9C 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D4AF37; box-shadow: 0 8px 24px rgba(45, 20, 87, 0.25);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'cadbury-logo.png' | asset_url }}" alt="Cadbury Celebrations Luxury Gifting" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Est. 1824 Bournville · Iconic Cadbury Celebrations Hampers &amp; Dairy Milk Silk · The Gold Standard of Festive Luxury Gifting
+        </p>
+      </div>
+
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #D8F3DC; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Since 1930 · Pioneering Ayurvedic Science &amp; Herbal Wellness · Purifying Neem &amp; Herbal Care · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_gissah and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-gissah" style="background: linear-gradient(135deg, #140E0A 0%, #261710 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D4AF37; box-shadow: 0 8px 24px rgba(212, 175, 55, 0.18);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'gissah-logo.png' | asset_url }}" alt="Gissah Haute Parfumerie Kuwait" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Arabian Haute Parfumerie Kuwait · Iconic Masterpieces (Sava, Imperial Valley, Hudson Valley) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_marquis and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-marquis" style="background: linear-gradient(135deg, #0B1320 0%, #172740 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #C5A059; box-shadow: 0 8px 24px rgba(197, 160, 89, 0.18);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'marquis-logo.png' | asset_url }}" alt="Parfums Rémy Marquis Paris" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          French Luxury Haute Perfumery · Paris Cult Classics (Marquis Pour Homme &amp; Pour Femme) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_calvin_klein and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-calvin-klein" style="background: linear-gradient(135deg, #181818 0%, #2E2E2E 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #B3B3B3; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'calvin-klein-logo.png' | asset_url }}" alt="Calvin Klein Fragrances New York" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #F0F0F0; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Iconic New York Designer Fragrances · Cult Masterpieces (CK One, Eternity, Euphoria, Obsession) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_guess and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-guess" style="background: linear-gradient(135deg, #1C0A0E 0%, #3B121C 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #D32F2F; box-shadow: 0 8px 24px rgba(211, 47, 47, 0.2);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'guess-logo.png' | asset_url }}" alt="Guess Parfums Los Angeles" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FFCDD2; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          California Glamour &amp; Sensual Perfumery · Iconic Scent Masterpieces (Guess Seductive, 1981, Bella Vita) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_royale and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-royale" style="background: linear-gradient(135deg, #0A1828 0%, #122C4A 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #00B4D8; box-shadow: 0 8px 24px rgba(0, 180, 216, 0.2);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'royale-logo.png' | asset_url }}" alt="Royale Blue Parfums" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #CAF0F8; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Regal French-Oriental Perfumery · World-Famous Cult Classic (Royale Blue Pour Homme &amp; Royale Pour Femme) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_gucci and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-gucci" style="background: linear-gradient(135deg, #0D120F 0%, #17241C 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #C5A059; box-shadow: 0 8px 24px rgba(197, 160, 89, 0.15);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ 'gucci-logo.png' | asset_url }}" alt="Gucci Beauty &amp; Parfums Firenze 1921" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FAF0E4; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          Italian Haute Parfumerie &amp; Luxury Beauty · Iconic Masterpieces (Gucci Bloom, Flora, Guilty) · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif is_3q_beauty and collection.image == blank -%}
+      <div class="collection-brand-hero-banner banner-3q-beauty" style="background: linear-gradient(135deg, #1C1017 0%, #351528 100%); padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; border: 1.5px solid #E65178; box-shadow: 0 8px 24px rgba(230, 81, 120, 0.18);">
+        <div style="display:flex; justify-content:center; margin-bottom:14px;">
+          <img src="{{ '3q-beauty-logo.png' | asset_url }}" alt="3Q Beauty Professional Cosmetics" style="max-height: 60px; max-width: 240px; width: auto; height: auto;" loading="eager">
+        </div>
+        <p style="margin: 0 auto; font-size: 0.95rem; color: #FCE4EC; font-weight: 600; letter-spacing: 0.4px; max-width: 680px;">
+          3Q Beauty Professional Cosmetics &amp; Body Fragrances · Micro-Fine Perfumed Talcs &amp; Body Care · 100% Authentic Stock
+        </p>
+      </div>
+    {%- elsif collection.image != blank -%}
+      <div class="collection-brand-hero-banner">
+        <img
+          src="{{ collection.image | image_url: width: 1920 }}"
+          alt="{{ collection.title | escape }} - Lush Beauty Mart"
+          class="collection-hero-img"
+          width="1920"
+          height="500"
+          loading="eager"
+        >
+      </div>
+    {%- elsif collection.handle == 'cetaphil' or collection.title contains 'Cetaphil' or collection.title contains 'cetaphil' -%}
+      <div class="collection-brand-hero-banner banner-cetaphil">
+        <img
+          src="https://res.cloudinary.com/hsg3gdjc/image/upload/v1792566821/banner-cetaphil.jpg.jpg"
+          alt="Cetaphil Dermatological Skincare - Lush Beauty Mart"
+          class="collection-hero-img collection-hero-img-cetaphil"
+          width="1600"
+          height="500"
+          loading="eager"
+        >
+      </div>
+    {%- elsif collection.handle == 'skin1004' or collection.handle == 'centella' or collection.title contains 'SKIN1004' or collection.title contains 'Centella' -%}
+      <div class="collection-brand-hero-banner banner-skin1004" style="background:#FAF7F2; padding:32px 20px; border-radius:16px; margin-bottom:24px; text-align:center; border:1px solid #EAE3DA;">
+        <img
+          src="{{ 'skin1004-centella-logo.png' | asset_url }}"
+          alt="SKIN1004 Madagascar Centella - Lush Beauty Mart"
+          class="collection-hero-img"
+          style="max-height:75px; width:auto; margin:0 auto; display:block;"
+          loading="eager"
+        >
+      </div>
+    {%- elsif collection.handle == 'vgr' or collection.title contains 'VGR' or collection.title contains 'vgr' -%}
+      <div class="collection-brand-hero-banner banner-vgr" style="background:#FAF7F2; padding:32px 20px; border-radius:16px; margin-bottom:24px; text-align:center; border:1px solid #EAE3DA;">
+        <img
+          src="{{ 'vgr-logo.png' | asset_url }}"
+          alt="VGR Professional - Lush Beauty Mart"
+          class="collection-hero-img"
+          style="max-height:75px; width:auto; margin:0 auto; display:block;"
+          loading="eager"
+        >
+      </div>
+    {%- elsif collection.handle == 'body-wash-shower-gel' or collection.handle == 'body-wash' or collection.handle == 'body-washes' or collection.title contains 'Body Wash' -%}
+      <div class="collection-brand-hero-banner banner-bodywash">
+        <img
+          src="{{ 'banner-bodywash.jpg' | asset_url }}"
+          alt="Body Wash & Shower Gel Luxury Collection - Lush Beauty Mart"
+          class="collection-hero-img collection-hero-img-bodywash"
+          width="1600"
+          height="500"
+          loading="eager"
+        >
+      </div>
+    {%- endif -%}
+
+    <!-- Luxury Collection Page Header -->
+    <div class="collection-header-wrap">
+      {%- if is_skin_cottage -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 16px; border-radius: 12px; background: #11382C; border: 1.5px solid #2D6A4F;">
+            <img src="{{ 'skin-cottage-logo.png' | asset_url }}" alt="Skin Cottage Malaysia" style="max-height: 40px; max-width: 160px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #11382C; background: rgba(82, 183, 136, 0.15); border-color: rgba(82, 183, 136, 0.4);">
+            🌿 100% ORIGINAL &amp; AUTHORIZED MALAYSIAN BOTANICAL CARE
+          </span>
+        </div>
+      {%- elsif is_syoss -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 8px 20px; border-radius: 12px; background: #0A0A0A; border: 1.5px solid #333333;">
+            <img src="{{ 'syoss-logo.svg' | asset_url }}" alt="Syoss Japan" style="max-height: 38px; max-width: 140px; display: block;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #1F1610; background: rgba(229, 9, 20, 0.1); border-color: rgba(229, 9, 20, 0.35);">
+            🇯🇵 100% GENUINE JAPANESE SALON PERFORMANCE
+          </span>
+        </div>
+      {%- elsif is_gliss -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #141414; border: 1.5px solid #E5A93C;">
+            <img src="{{ 'gliss-logo.png' | asset_url }}" alt="Schwarzkopf Gliss" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #E5A93C; background: rgba(229, 169, 60, 0.12); border-color: rgba(229, 169, 60, 0.4);">
+            🌟 100% ORIGINAL SCHWARZKOPF LIQUID KERATIN
+          </span>
+        </div>
+      {%- elsif collection.image != blank -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card">
+            <img
+              src="{{ collection.image | image_url: width: 320 }}"
+              alt="{{ collection.title | escape }}"
+              class="collection-brand-logo-img"
+              width="150"
+              height="60"
+              loading="eager"
+            >
+          </div>
+          <span class="collection-verified-pill">👑 100% ORIGINAL &amp; AUTHORIZED BRAND PARTNER</span>
+        </div>
+      {%- elsif is_rasasi -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #14110E; border: 1.5px solid #C5A059;">
+            <img src="{{ 'rasasi-logo.png' | asset_url }}" alt="Rasasi Dubai" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #C5A059; background: rgba(197, 160, 89, 0.12); border-color: rgba(197, 160, 89, 0.4);">
+            👑 100% AUTHENTIC DUBAI LUXURY PERFUMES
+          </span>
+        </div>
+                        {%- elsif is_versace -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0B132B; border: 1.5px solid #D4AF37;">
+            <img src="{{ 'versace-logo.png' | asset_url }}" alt="Versace" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D4AF37; background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.4);">
+            👑 100% ORIGINAL VERSACE ITALIAN LUXURY PERFUMES
+          </span>
+        </div>
+      {%- elsif is_nivea -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #002B7F; border: 1.5px solid #8BB8FF;">
+            <img src="{{ 'nivea-logo.png' | asset_url }}" alt="Nivea" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #8BB8FF; background: rgba(0, 43, 127, 0.15); border-color: rgba(139, 184, 255, 0.4);">
+            🇩🇪 100% ORIGINAL NIVEA GERMAN DERMATOLOGICAL CARE
+          </span>
+        </div>
+      {%- elsif is_sanfe -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #F472B6; box-shadow: 0 4px 14px rgba(244, 114, 182, 0.15);">
+            <img src="{{ 'sanfe-logo.png' | asset_url }}" alt="Sanfe" style="max-height: 34px; max-width: 140px; display: block; object-fit: contain;" loading="eager" onerror="this.onerror=null; this.src='{{ 'sanfe-logo.svg' | asset_url }}';">
+          </div>
+          <span class="collection-verified-pill" style="color: #BE123C; background: #FFF1F2; border-color: #FDA4AF;">
+            🌸 100% ORIGINAL SANFE BODY &amp; INTIMATE WELLNESS
+          </span>
+        </div>
+      {%- elsif is_neutrogena -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #0284C7; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);">
+            <img src="{{ 'neutrogena-logo.svg' | asset_url }}" alt="Neutrogena" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #0284C7; background: #F0F9FF; border-color: #38BDF8;">
+            🔬 100% ORIGINAL NEUTROGENA DERMATOLOGICAL SKINCARE
+          </span>
+        </div>
+      {%- elsif is_hamidi -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #1A120B; border: 1.5px solid #D4AF37;">
+            <img src="{{ 'hamidi-logo.svg' | asset_url }}" alt="Hamidi" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D4AF37; background: rgba(26, 18, 11, 0.9); border-color: rgba(212, 175, 55, 0.5);">
+            👑 100% ORIGINAL HAMIDI LUXURY PERFUMES &amp; BODY CARE (ARMAF)
+          </span>
+        </div>
+      {%- elsif is_himalaya -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0A3622; border: 1.5px solid #52B788;">
+            <img src="{{ 'himalaya-logo.png' | asset_url }}" alt="Himalaya" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #52B788; background: rgba(82, 183, 136, 0.15); border-color: rgba(82, 183, 136, 0.4);">
+            🌿 100% ORIGINAL HIMALAYA AYURVEDIC &amp; HERBAL WELLNESS
+          </span>
+        </div>
+
+      {%- elsif is_yardley -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0D1B2A; border: 1.5px solid #D4AF37;">
+            <img src="{{ 'yardley-logo.png' | asset_url }}" alt="Yardley London" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D4AF37; background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.4);">
+            👑 100% ORIGINAL YARDLEY LONDON ROYAL PERFUMERY
+          </span>
+        </div>
+      {%- elsif is_boroplus -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0E3B24; border: 1.5px solid #E09F3E;">
+            <img src="{{ 'boroplus-logo.png' | asset_url }}" alt="BoroPlus" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #E09F3E; background: rgba(224, 159, 62, 0.15); border-color: rgba(224, 159, 62, 0.4);">
+            🌿 100% ORIGINAL BOROPLUS AYURVEDIC ANTISEPTIC CARE
+          </span>
+        </div>
+      {%- elsif is_cadbury -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #2D1457; border: 1.5px solid #D4AF37;">
+            <img src="{{ 'cadbury-logo.png' | asset_url }}" alt="Cadbury" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D4AF37; background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.4);">
+            🍫 100% ORIGINAL CADBURY CELEBRATIONS &amp; LUXURY GIFTING
+          </span>
+        </div>
+
+      {%- elsif is_gissah -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #140E0A; border: 1.5px solid #D4AF37;">
+            <img src="{{ 'gissah-logo.png' | asset_url }}" alt="Gissah" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D4AF37; background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.4);">
+            👑 100% ORIGINAL KUWAITI HAUTE PARFUMERIE
+          </span>
+        </div>
+      {%- elsif is_marquis -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0B1320; border: 1.5px solid #C5A059;">
+            <img src="{{ 'marquis-logo.png' | asset_url }}" alt="Marquis" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #C5A059; background: rgba(197, 160, 89, 0.12); border-color: rgba(197, 160, 89, 0.4);">
+            🇫🇷 100% ORIGINAL FRENCH LUXURY PERFUMES
+          </span>
+        </div>
+      {%- elsif is_calvin_klein -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #181818; border: 1.5px solid #B3B3B3;">
+            <img src="{{ 'calvin-klein-logo.png' | asset_url }}" alt="Calvin Klein" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #E0E0E0; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3);">
+            🇺🇸 100% ORIGINAL NEW YORK DESIGNER FRAGRANCES
+          </span>
+        </div>
+      {%- elsif is_guess -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #1C0A0E; border: 1.5px solid #D32F2F;">
+            <img src="{{ 'guess-logo.png' | asset_url }}" alt="Guess" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #D32F2F; background: rgba(211, 47, 47, 0.12); border-color: rgba(211, 47, 47, 0.4);">
+            ✨ 100% ORIGINAL GUESS DESIGNER PERFUMES
+          </span>
+        </div>
+      {%- elsif is_royale -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #0A1828; border: 1.5px solid #00B4D8;">
+            <img src="{{ 'royale-logo.png' | asset_url }}" alt="Royale" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #00B4D8; background: rgba(0, 180, 216, 0.12); border-color: rgba(0, 180, 216, 0.4);">
+            👑 100% ORIGINAL REGAL LUXURY FRAGRANCES
+          </span>
+        </div>
+            {%- elsif is_gissah -%}
+        <div class="collection-gissah-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#A4821E; background:#FAF6E8; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Arabian Niche Parfumerie</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#A4821E; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Kuwait Luxury Masterpieces</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Born in Kuwait, <strong>Gissah</strong> represents the pinnacle of Arabian haute perfumery and modern niche luxury. Internationally celebrated for its intoxicating creations—such as <em>Sava</em>, <em>Imperial Valley</em>, <em>Hudson Valley</em>, <em>One &amp; Only</em>, and <em>Capri</em>—Gissah masterfully harmonizes noble aged agarwood oud, golden ambergris, rare Taif rose, and sparkling citrus to craft high-concentration fragrances with an imperial, long-lasting sillage.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Iconic Sava & Imperial Valley</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌿 Noble Aged Oud & Taif Rose</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Extrait Sillage & 24hr Projection</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_marquis -%}
+        <div class="collection-marquis-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #C5A059; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(197, 160, 89, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FBF6EE; border:1px solid rgba(197,160,89,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇫🇷 French Haute Perfumery</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Paris Cult Classics</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Crafted in Paris, <strong>Marquis (Rémy Marquis)</strong> is a world-renowned French fragrance house celebrated for its timeless sophistication, regal bottle craftsmanship, and commanding sillage. The signature <em>Marquis Pour Homme</em> and <em>Marquis Pour Femme</em> unite rare oriental woods, warm amber, spicy cinnamon, fresh bergamot, and velvety jasmine blossoms into an unforgettable, seductive aura.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🇫🇷 Genuine Paris Formulation</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌲 Sensual Oriental Woods & Amber</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Cult Classics Pour Homme & Femme</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_calvin_klein -%}
+        <div class="collection-calvin-klein-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #B3B3B3; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#333333; background:#F5F5F5; border:1px solid rgba(0,0,0,0.15); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇺🇸 New York Designer House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#333333; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Iconic Fragrance Legends</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Since 1968, <strong>Calvin Klein</strong> has defined modern luxury, bold minimalism, and groundbreaking fragrance design. From the pioneering unisex revolution of <em>CK One</em> and the timeless romantic devotion of <em>Eternity</em>, to the intoxicating sensuality of <em>Euphoria</em> and <em>Obsession</em>, Calvin Klein delivers pristine, evocative scents engineered for magnetic allure.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🇺🇸 Iconic New York Heritage</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌿 Pioneering Unisex & Fresh Notes</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Cult Icons CK One, Eternity & Euphoria</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_guess -%}
+        <div class="collection-guess-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D32F2F; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(211, 47, 47, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#C62828; background:#FFEBEE; border:1px solid rgba(211,47,47,0.3); padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ California Glamour House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#C62828; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">💖 Sensual Designer Perfumery</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Founded in Los Angeles in 1981, <strong>Guess</strong> epitomizes youthful passion, effortless American glamour, and magnetic sensuality. The <strong>Guess Fragrance</strong> collection—spotlighted by <em>Guess Seductive</em>, <em>Guess 1981</em>, <em>Guess Bella Vita</em>, and <em>Guess Dare</em>—features mouthwatering gourmand fruits, intoxicating florals, and velvety woody musks that exude playful confidence and allure.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">✨ Seductive Vanilla & Pear Nectar</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌸 Playful Feminine & Masculine Blends</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Seductive, 1981 & Bella Vita</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_royale -%}
+        <div class="collection-royale-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #00B4D8; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(0, 180, 216, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#0077B6; background:#E0F7FA; border:1px solid rgba(0,180,216,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Regal French-Oriental House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#0077B6; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌊 Iconic Ocean Sillage</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            <strong>Royale</strong> (famed worldwide for the iconic <em>Royale Blue Pour Homme</em> and <em>Royale Pour Femme</em>) stands as one of the most beloved regal fragrance lines. Fusing crystalline sea notes, crisp lavender, and zesty melon with a deep, authoritative base of royal ambergris, oakmoss, and cedarwood, Royale embodies effortless charisma, fresh aquatic prestige, and commanding projection.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌊 Ocean Aquatic & Crisp Melon</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌲 Rich Ambergris & Royal Woods</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Legendary Cult Classic Royale Blue</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_gucci -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #121212; border: 1.5px solid #C5A059;">
+            <img src="{{ 'gucci-logo.png' | asset_url }}" alt="Gucci" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #C5A059; background: rgba(197, 160, 89, 0.12); border-color: rgba(197, 160, 89, 0.4);">
+            👑 100% ORIGINAL &amp; CERTIFIED GUCCI LUXURY IMPORTS
+          </span>
+        </div>
+            {%- elsif is_gucci -%}
+        <div class="collection-gucci-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #C5A059; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(197, 160, 89, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FBF6EE; border:1px solid rgba(197,160,89,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Italian Haute Couture House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌸 Luxury Haute Parfumerie &amp; Cosmetics</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Founded in Florence in 1921, <strong>Gucci</strong> stands at the pinnacle of Italian craftsmanship, bold contemporary luxury, and visionary artistic beauty. The <strong>Gucci Beauty &amp; Fragrance</strong> collection represents an intoxicating voyage through masterfully orchestrated scents—from the lush floral tapestry of <em>Gucci Bloom</em> and the vibrant, euphoric aura of <em>Flora Gorgeous Gardenia</em>, to the rebellious allure of <em>Gucci Guilty</em> and haute couture lip luxuries. Each creation is an unforgettable olfactory portrait of individuality, passion, and timeless Italian elegance.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🇮🇹 Iconic Florence 1921 Heritage</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌸 Rare Tuberose, Rangoon Creeper &amp; Gardenia</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Haute Parfumerie Long-Lasting Sillage</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_3q_beauty -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #1C1017; border: 1.5px solid #E65178;">
+            <img src="{{ '3q-beauty-logo.png' | asset_url }}" alt="3Q Beauty" style="max-height: 38px; max-width: 150px; display: block; object-fit: contain;" loading="eager">
+          </div>
+          <span class="collection-verified-pill" style="color: #E65178; background: rgba(230, 81, 120, 0.12); border-color: rgba(230, 81, 120, 0.4);">
+            💖 100% ORIGINAL &amp; CERTIFIED 3Q BEAUTY PRODUCTS
+          </span>
+        </div>
+      {%- elsif collection.handle == 'possibility' or collection.title contains 'Possibility' or collection.title contains 'possibility' -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #FFCCD5;">
+            {% render 'brand-logo', brand: 'possibility', class: 'collection-brand-logo-img' %}
+          </div>
+          <span class="collection-verified-pill" style="color: #A4133C;">🍓 100% ORIGINAL LONDON GOURMET BATH CARE</span>
+        </div>
+      {%- elsif collection.handle == 'gliss' or collection.title contains 'Gliss' or collection.title contains 'gliss' -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card" style="padding: 6px 18px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #E5A93C;">
+            {% render 'brand-logo', brand: 'gliss', class: 'collection-brand-logo-img' %}
+          </div>
+          <span class="collection-verified-pill" style="color: #C5A059;">🌟 100% ORIGINAL SCHWARZKOPF LIQUID KERATIN</span>
+        </div>
+      {%- elsif collection.handle == 'skin1004' or collection.handle == 'centella' or collection.title contains 'SKIN1004' or collection.title contains 'Centella' -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card">
+            <img
+              src="{{ 'skin1004-centella-logo.png' | asset_url }}"
+              alt="SKIN1004 Madagascar Centella"
+              class="collection-brand-logo-img"
+              width="150"
+              height="60"
+              loading="eager"
+            >
+          </div>
+          <span class="collection-verified-pill">👑 100% ORIGINAL & AUTHORIZED BRAND PARTNER</span>
+        </div>
+      {%- elsif collection.handle == 'vgr' or collection.title contains 'VGR' or collection.title contains 'vgr' -%}
+        <div class="collection-brand-badge-wrap">
+          <div class="collection-brand-logo-card">
+            <img
+              src="{{ 'vgr-logo.png' | asset_url }}"
+              alt="VGR Professional"
+              class="collection-brand-logo-img"
+              width="150"
+              height="60"
+              loading="eager"
+            >
+          </div>
+          <span class="collection-verified-pill">👑 100% ORIGINAL & AUTHORIZED BRAND PARTNER</span>
+        </div>
+      {%- endif -%}
+
+      <span class="collection-eyebrow">LUSH BEAUTY MART NAGPUR</span>
+      <h1 class="collection-main-title">{{ collection.title | default: "All Products" }}</h1>
+
+      <!-- Rich Description Section -->
+      {%- if is_skin_cottage -%}
+        <div class="collection-skin-cottage-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #A7D7C5; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(17,56,44,0.04);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#E8F5EE; border:1px solid rgba(82,183,136,0.3); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇲🇾 Est. Malaysia</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#F4FBF7; border:1px solid #A7D7C5; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌿 Botanical Body Care &amp; Scrubs</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D3A34; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                <strong>Skin Cottage</strong> is a premier Malaysian bath and body care house celebrated for infusing natural botanical fruit extracts and restorative essences into everyday cleansing luxuries. Formulated with a gentle <strong>pH 5.5 balance</strong> and enriched with <strong>Vitamin E</strong> and botanical hydrators, each shower gel and exfoliating body scrub cleanses deeply, softens rough skin, and envelops your body in irresistible natural fragrance without stripping essential moisture.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🌿 pH 5.5 Skin-Friendly</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🍑 Natural Fruit Extracts</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🧼 Rich Cushion Lather</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_syoss -%}
+        <div class="collection-syoss-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(0,0,0,0.03);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#E50914; background:#FFF0F0; border:1px solid rgba(229,9,20,0.2); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇯🇵 Est. Osaka, Japan 1977</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#1F1610; background:#F8FAFC; border:1px solid #E2E8F0; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Professional Performance Haircare</span>
+          </div>
+          <p style="font-size: 0.9rem; color: #4A3B32; line-height: 1.65; margin: 0 0 14px;">
+            <strong>Syoss</strong> brings professional Japanese salon performance directly to your daily haircare routine. Co-developed and tested by master Japanese hairstylists and powered by Henkel hair science, Syoss combines traditional Asian botanicals (Black Rice, Violet Rice, Water Lily) with high-concentration <strong>Amino Complex</strong> and <strong>Kera-Lipid Technology</strong> to deeply rebuild damaged hair fibers, lock in brilliant color, and deliver salon-smooth hair at home.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🧬 Kera-Lipid Cellular Repair</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌾 Asian Rice Amino Infusions</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💈 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_gliss -%}
+        <div class="collection-gliss-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #E5A93C; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(229,169,60,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FFF8EB; border:1px solid rgba(229,169,60,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇩🇪 Schwarzkopf Germany · Est. 1898</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Liquid Keratin Cellular Hair Repair</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                <strong>Schwarzkopf Gliss</strong> is the worldwide specialist in deep cellular hair repair and reconstruction. Engineered with patented <strong>Liquid Keratin Technology</strong> and enriched with restorative biological hair bio-actives (including Black Pearl Serum, Floral Nectars, and Omega 9), Gliss precisely identifies and repairs microscopic damage across the hair surface and inside the hair cortex without weighing locks down.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🧬 Liquid Keratin Reconstruction</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">⚡ Up to 90% Less Hair Breakage</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Liquid Silk &amp; Black Pearl Serum</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_rasasi -%}
+        <div class="collection-rasasi-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #C5A059; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(197,160,89,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FFF8EB; border:1px solid rgba(197,160,89,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Dubai, UAE · Est. 1979</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Elite Oriental &amp; French Fine Perfumes</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                <strong>Rasasi Perfumes</strong> is one of the Middle East's most celebrated luxury fragrance houses, established in Dubai in 1979 by Abdul Razzak Kalsekar. Renowned globally for mastering the delicate harmony between opulent Oriental perfumery (pure oud, warm amber, spicy saffron) and refined French olfactory elegance, Rasasi creates iconic, beastmode fragrances that project timeless charisma and prestige.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌊 Hawas &amp; Shuhrah Cult Classics</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">⏳ 12+ Hour Beastmode Longevity</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">✨ Original Dubai Imports with Batch Codes</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_3q_beauty -%}
+        <div class="collection-3q-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #E65178; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(230,81,120,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#A4133C; background:#FFF0F3; border:1px solid rgba(230,81,120,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">💖 International Beauty House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#A4133C; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌸 Luxury Perfumed Talc &amp; Cosmetics</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                <strong>3Q Beauty</strong> delivers high-performance cosmetics and ultra-refined body talc luxuries formulated for glamorous daily wear. Renowned for its silky micro-milled formulations and iconic collaborations—including the legendary <em>Rasasi Chastity Perfumed Talc Powder</em>—3Q Beauty combines all-day perspiration absorption, velvety softness, and intoxicating French floral bouquets to keep your skin radiant, calm, and gracefully scented from morning till night.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌸 Micro-Fine Velvety Talc</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🛡️ All-Day Moisture &amp; Perspiration Defense</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 French Floral Chastity Perfume Notes</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_versace -%}
+        <div class="collection-versace-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#A4821E; background:#FAF6E8; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Italian Haute Couture House</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#A4821E; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Medusa Mythological Glamour</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Founded in Milan in 1978 by Gianni Versace, <strong>Versace</strong> reigns as the epitome of unapologetic Italian glamour, mythical Medusa power, and passionate artistry. The <strong>Versace Parfums</strong> collection represents an iconic portfolio of magnetic master perfumery—spotlighted by the intoxicating mint and vanilla warmth of <em>Versace Eros</em>, the luminous Mediterranean aquatic aura of <em>Dylan Blue</em>, the ethereal floral radiance of <em>Bright Crystal</em>, and the dark, seductive velvety mystery of <em>Crystal Noir</em>.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Iconic Eros &amp; Dylan Blue</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌸 Bright Crystal &amp; Crystal Noir</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Haute Parfumerie Projection &amp; Sillage</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_nivea -%}
+        <div class="collection-nivea-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #002B7F; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(0, 43, 127, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#002B7F; background:#EBF2FF; border:1px solid rgba(0,43,127,0.3); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🇩🇪 German Dermatological Heritage</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#002B7F; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">💧 48H Deep Moisture Care</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            Born in Hamburg in 1911, <strong>Nivea</strong> is the world’s most trusted skincare pioneer, renowned for its legendary blue tin and patented <em>Eucerit®</em> moisture technology. From the timeless barrier-protecting richness of original <em>Nivea Crème</em> and the weightless quick-absorbing hydration of <em>Nivea Soft</em>, to intensive 48-hour nourishing body lotions and high-performance <em>Nivea Men</em> grooming care, Nivea delivers pure, gentle, dermatologically proven care for all skin types.
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🇩🇪 Iconic Nivea Crème Blue Tin</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💧 Nivea Soft Vitamin E &amp; Jojoba</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🛡️ 48-Hour Deep Moisture Body Care</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_sanfe -%}
+        <div class="collection-sanfe-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #F472B6; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(244, 114, 182, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#BE123C; background:#FFF1F2; border:1px solid #FDA4AF; padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ AHA Glycolic Acid &amp; Niacinamide</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#BE123C; background:#FFF1F2; border:1px solid #FDA4AF; padding:3px 10px; border-radius:999px; text-transform:uppercase;">☀️ SPF 30 Sun Protection</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #4A0E2E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Empowering modern skincare, <strong>Sanfe</strong> specializes in targeted body treatments formulated with proven dermatological actives. From bestselling <em>DailyLite Tan Removal Lotions</em> enriched with Glycolic Acid and broad-spectrum SPF 30, to <em>Instalite</em> body de-tan creams and gentle intimate brightening solutions, Sanfe delivers visible, confidence-restoring results.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FFF1F2; border: 1px solid #FBCFE8; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #9F1239;">✨ DailyLite Tan Removal Lotion (SPF 30)</span>
+            <span style="font-size: 0.75rem; background: #FFF1F2; border: 1px solid #FBCFE8; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #9F1239;">⚡ Glycolic Acid &amp; Niacinamide Complex</span>
+            <span style="font-size: 0.75rem; background: #FFF1F2; border: 1px solid #FBCFE8; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #9F1239;">🌿 Safe, Non-Irritating &amp; Gentle Formulas</span>
+            <span style="font-size: 0.75rem; background: #FFF1F2; border: 1px solid #FBCFE8; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #9F1239;">💧 Non-Sticky 24H Velvet Hydration</span>
+            <span style="font-size: 0.75rem; background: #FFF1F2; border: 1px solid #FBCFE8; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #9F1239;">📍 100% Original Nagpur Flagship Stock</span>
+          </div>
+        </div>
+      {%- elsif is_neutrogena -%}
+        <div class="collection-neutrogena-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #38BDF8; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#0369A1; background:#F0F9FF; border:1px solid #7DD3FC; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🔬 #1 Dermatologist Recommended</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#0369A1; background:#F0F9FF; border:1px solid #7DD3FC; padding:3px 10px; border-radius:999px; text-transform:uppercase;">💧 24H Barrier Defense</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #1E293B; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Formulated in close partnership with dermatologists, <strong>Neutrogena</strong> combines clinically proven ingredients—including pure micro-humectant Glycerin, barrier-restoring Niacinamide, and soothing Pro-Vitamin B5—to strengthen sensitive, delicate skin barriers. Explore oil-free daily moisturizers, iconic Hydro Boost water gels, and broad-spectrum sun defense.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #F8FAFC; border: 1px solid #BAE6FD; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #0369A1;">💧 Ultra Gentle Daily Face Moisturizer</span>
+            <span style="font-size: 0.75rem; background: #F8FAFC; border: 1px solid #BAE6FD; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #0369A1;">✨ Hydro Boost Hyaluronic Acid Gel</span>
+            <span style="font-size: 0.75rem; background: #F8FAFC; border: 1px solid #BAE6FD; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #0369A1;">☀️ Ultra Sheer Dry-Touch SPF 50+</span>
+            <span style="font-size: 0.75rem; background: #F8FAFC; border: 1px solid #BAE6FD; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #0369A1;">🛡️ 100% Oil-Free &amp; Non-Comedogenic</span>
+            <span style="font-size: 0.75rem; background: #F8FAFC; border: 1px solid #BAE6FD; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #0369A1;">📍 100% Original Nagpur Flagship Stock</span>
+          </div>
+        </div>
+      {%- elsif is_hamidi -%}
+        <div class="collection-hamidi-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(212,175,55,0.08);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FAF7F2; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 Dubai Luxury Oud by Armaf</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8B6F3E; background:#FAF7F2; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">✨ Alcohol-Free Oriental Formulation</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D3A34; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Crafted under the prestigious house of <strong>Armaf</strong>, <strong>Hamidi Luxury</strong> represents the epitome of authentic Arabian perfumery and royal body rituals. Fusing aged agarwood (Oud), sensual white musk, and pure amber with modern skin nourishment, Hamidi creations deliver intensive 24-hour hydration and a lingering, intoxicating sillage.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #D4AF37; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 Luxury Oud &amp; Musk Body Lotion (500ml)</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #D4AF37; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌿 Enriched with Antioxidant Vitamin E</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #D4AF37; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💧 24h Non-Greasy Deep Moisture Emulsion</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #D4AF37; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🇦🇪 100% Original UAE Import by Armaf</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #D4AF37; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 Fresh Stock in Nagpur Showroom</span>
+          </div>
+        </div>
+      {%- elsif is_himalaya -%}
+        <div class="collection-himalaya-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #52B788; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(10,54,34,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#E8F5EE; border:1px solid rgba(82,183,136,0.3); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌿 Ayurvedic Science Since 1930</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#F4FBF7; border:1px solid #A7D7C5; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🍃 Soap-Free Gentle Herbal Actives</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D3A34; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Founded in 1930, <strong>Himalaya Wellness</strong> (Himalaya Herbals) is the global pioneer of contemporary herbal healthcare and Ayurvedic science. Uniting ancient Ayurvedic wisdom with 90+ years of modern clinical research, Himalaya formulates gentle, safe, and efficacious personal care icons—including the legendary <em>Purifying Neem Face Wash</em>, intensive <em>Nourishing Skin Cream</em>, <em>Cocoa Butter Intensive Body Lotion</em>, and herbal dental and lip care essentials.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🌿 Purifying Neem &amp; Turmeric Face Wash</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🍃 Nourishing Skin Cream (Aloe Vera &amp; Winter Cherry)</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">💧 Cocoa Butter &amp; Wheat Germ Deep Hydration</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🛡️ 100% Herbal Actives &amp; Dermatologically Tested</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">📍 100% Original Nagpur Flagship Stock</span>
+          </div>
+        </div>
+      
+      {%- elsif is_yardley -%}
+        <div class="collection-yardley-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(13,27,42,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FAF6E8; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 British Royal Warrant Holder</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#8C6D2D; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌸 Pure English Lavender &amp; Fine Florals</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Established in London in 1770, <strong>Yardley London</strong> is one of the world's oldest and most prestigious fragrance houses, holding multiple British Royal Warrants. Celebrated for quintessential English botanical fragrances—most famously the iconic <em>English Lavender</em>, romantic <em>English Rose</em>, and distinguished <em>Gentleman Elite</em> colognes—Yardley crafts silky perfumed talcs, fine eau de toilettes, and gentle luxury body care that embody royal refinement and all-day crisp freshness.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">👑 English Lavender Eau de Toilette</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🌸 English Rose &amp; Imperial Sandalwood Talcs</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">💎 Gentleman Elite Colognes</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_boroplus -%}
+        <div class="collection-boroplus-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #E09F3E; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(14,59,36,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#E8F5EE; border:1px solid rgba(82,183,136,0.3); padding:3px 10px; border-radius:999px; text-transform:uppercase;">🌿 India's #1 Antiseptic Care</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#1B4332; background:#F4FBF7; border:1px solid #A7D7C5; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🍃 Nature's Shield 24H Protection</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D3A34; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                As India's undisputed benchmark in herbal healing and skin protection, <strong>BoroPlus</strong> delivers trusted Ayurvedic skincare powered by <em>Nature's Shield</em>—a proprietary formula of 10 therapeutic herbs including Neem, Tulsi, Aloe Vera, Turmeric, and Sandalwood. From legendary <em>BoroPlus Antiseptic Cream</em> and 24-hour deep-nourishing <em>Doodh Kesar Body Lotion</em> to pure organic <em>Aloe Vera Gel</em>, BoroPlus provides all-weather protection and radiant skin wellness.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🌿 Iconic Antiseptic Cream Green Tube</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🥛 Doodh Kesar 24-Hour Intensive Lotion</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1B4332;">🌱 100% Pure Organic Aloe Vera Gel</span>
+            <span style="font-size: 0.75rem; background: #F4FBF7; border: 1px solid #A7D7C5; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Original Nagpur Stock</span>
+          </div>
+        </div>
+      {%- elsif is_cadbury -%}
+        <div class="collection-cadbury-description" style="max-width: 860px; margin: 12px auto 20px; text-align: left; background: #FFFFFF; border: 1.5px solid #D4AF37; border-radius: 14px; padding: 20px 24px; box-shadow: 0 4px 14px rgba(45,20,87,0.06);">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <span style="font-size:0.72rem; font-weight:800; color:#2D1457; background:#F3E8FF; border:1px solid rgba(212,175,55,0.4); padding:3px 10px; border-radius:999px; text-transform:uppercase;">👑 200 Years Heritage Chocolatier</span>
+            <span style="font-size:0.72rem; font-weight:800; color:#2D1457; background:#FAF7F2; border:1px solid #EAE3DA; padding:3px 10px; border-radius:999px; text-transform:uppercase;">🍫 Pure Cadbury Dairy Milk Silk Gifting</span>
+          </div>
+          <div class="collection-desc" style="font-size: 0.9rem; color: #2D241E; line-height: 1.65; margin: 0 0 14px;">
+            {%- if collection.description != blank -%}
+              {{ collection.description }}
+            {%- else -%}
+              <p style="margin: 0;">
+                Founded in Birmingham in 1824, <strong>Cadbury</strong> is the gold standard of sweet celebration and confectionary mastery. Curated specially for festive gifting and luxurious self-care pairings at Lush Beauty Mart, our Cadbury collection features iconic <em>Cadbury Celebrations Gift Hampers</em>, rich <em>Dairy Milk Silk</em> bars, and celebratory chocolate selections that turn every occasion into a memorable celebration.
+              </p>
+            {%- endif -%}
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🍫 Dairy Milk Silk Classic, Almond &amp; Fruit &amp; Nut</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">🎁 Celebrations Gift Boxes &amp; Hampers</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">✨ Perfect Fragrance &amp; Beauty Gifting Pairings</span>
+            <span style="font-size: 0.75rem; background: #FAF7F2; border: 1px solid #EAE3DA; padding: 4px 12px; border-radius: 8px; font-weight: 700; color: #1F1610;">📍 100% Genuine Sealed Nagpur Stock</span>
+          </div>
+        </div>
+{%- elsif collection.description != blank -%}
+        <div class="collection-desc">{{ collection.description }}</div>
+      {%- endif -%}
+
+      <div class="collection-meta-bar">
+        <span class="collection-count-sub">Showing {{ collection.products_count }} authentic items available in-store and online</span>
+      </div>
+    </div>
+
+    {%- assign sort_by = collection.sort_by | default: collection.default_sort_by | default: 'created-descending' -%}
+
+    <!-- LUXURY COLLECTION CONTROLS: QUICK FILTERS, SORT & PRICE DRAWER -->
+    <div class="collection-controls-bar">
+      <!-- 1. Top Controls Row: [ Sort Dropdown ] and [ Price Filter Toggle ] -->
+      <div class="collection-actions-row">
+        <!-- Sort Dropdown -->
+        <div class="sort-by-wrapper">
+          <div class="sort-select-box">
+            <select id="CollectionSortBy" class="sort-select" aria-label="Sort collection products">
+              <option value="{{ collection.url }}?sort_by=created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>🆕 Recently Added</option>
+              <option value="{{ collection.url }}?sort_by=best-selling" {% if sort_by == 'best-selling' %}selected{% endif %}>🔥 Best Selling</option>
+              <option value="{{ collection.url }}?sort_by=price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>💰 Price: Low to High</option>
+              <option value="{{ collection.url }}?sort_by=price-descending" {% if sort_by == 'price-descending' %}selected{% endif %}>💎 Price: High to Low</option>
+              <option value="{{ collection.url }}?sort_by=manual" {% if sort_by == 'manual' %}selected{% endif %}>✨ Featured</option>
+              <option value="{{ collection.url }}?sort_by=title-ascending" {% if sort_by == 'title-ascending' %}selected{% endif %}>🔤 Title: A–Z</option>
+            </select>
+            <span class="sort-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Filter Toggle Button -->
+        <button type="button" class="btn-toggle-filters" id="BtnToggleFilters" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <span>Price Filter</span>
+        </button>
+      </div>
+
+      <!-- 2. Quick Filter Pills Strip: Horizontal Touch-Scroll -->
+      <div class="collection-quick-filters no-scrollbar">
+        <span class="quick-filters-label">Quick:</span>
+        <a href="{{ collection.url }}?sort_by=created-descending" class="filter-pill-chip {% if sort_by == 'created-descending' %}active{% endif %}">
+          <span>🆕 Recently Added</span>
+        </a>
+        <a href="{{ collection.url }}?sort_by=best-selling" class="filter-pill-chip {% if sort_by == 'best-selling' %}active{% endif %}">
+          <span>🔥 Best Selling</span>
+        </a>
+        <a href="{{ collection.url }}?sort_by=price-ascending" class="filter-pill-chip {% if sort_by == 'price-ascending' %}active{% endif %}">
+          <span>💰 ₹ Low to High</span>
+        </a>
+        <a href="{{ collection.url }}?sort_by=price-descending" class="filter-pill-chip {% if sort_by == 'price-descending' %}active{% endif %}">
+          <span>💎 ₹ High to Low</span>
+        </a>
+        <a href="{{ collection.url }}?filter.v.price.lte=499" class="filter-pill-chip">
+          <span>Under ₹499</span>
+        </a>
+        <a href="{{ collection.url }}?filter.v.price.gte=500&filter.v.price.lte=999" class="filter-pill-chip">
+          <span>₹500–₹999</span>
+        </a>
+        <a href="{{ collection.url }}?filter.v.price.gte=1000&filter.v.price.lte=1999" class="filter-pill-chip">
+          <span>₹1,000–₹1,999</span>
+        </a>
+        <a href="{{ collection.url }}?filter.v.price.gte=2000" class="filter-pill-chip">
+          <span>₹2,000+</span>
+        </a>
+        {%- if collection.url contains '?' or request.query_string != blank -%}
+          <a href="{{ collection.url }}" class="filter-pill-chip clear-chip">
+            <span>✕ Reset</span>
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Collapsible Advanced Price & Stock Filter Drawer / Panel -->
+    <div class="collection-filter-panel" id="CollectionFilterPanel" style="display: none;">
+      <form id="CollectionFilterForm" class="filter-form" action="{{ collection.url }}" method="GET">
+        <input type="hidden" name="sort_by" value="{{ sort_by }}">
+        
+        <div class="filter-grid">
+          <!-- Price Range Inputs -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">💰 Custom Price Range (₹ INR)</h4>
+            <div class="price-inputs-row">
+              <div class="price-input-wrap">
+                <span class="price-currency">₹</span>
+                <input
+                  type="number"
+                  name="filter.v.price.gte"
+                  id="FilterPriceMin"
+                  class="price-number-input"
+                  placeholder="Min Price"
+                  min="0"
+                  inputmode="numeric"
+                >
+              </div>
+              <span class="price-range-sep">to</span>
+              <div class="price-input-wrap">
+                <span class="price-currency">₹</span>
+                <input
+                  type="number"
+                  name="filter.v.price.lte"
+                  id="FilterPriceMax"
+                  class="price-number-input"
+                  placeholder="Max Price"
+                  min="0"
+                  inputmode="numeric"
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="filter-group">
+            <h4 class="filter-group-title">📦 Stock Availability</h4>
+            <label class="filter-checkbox-label">
+              <input type="checkbox" name="filter.v.availability" value="1" class="filter-checkbox">
+              <span>In Stock & Ready for Nagpur Delivery / Pickup</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Actions -->
+        <div class="filter-actions-bar">
+          <a href="{{ collection.url }}" class="btn-clear-filters">Reset Filter</a>
+          <button type="submit" class="btn-apply-filters">Apply Price Filter</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Collection Grid -->
+    {%- paginate collection.products by 24 -%}
+      {%- if collection.products_count == 0 -%}
+        <div class="collection-empty-state">
+          <div class="empty-icon-wrap">🛍️</div>
+          <h2 class="empty-title">No products found in this collection</h2>
+          <p class="empty-desc">New arrivals are being added daily to our Nagpur showroom. Explore our other popular collections.</p>
+          <a href="/collections/all" class="btn-hero-primary">Browse All Collections</a>
+        </div>
+      {%- else -%}
+        <div class="collection-products-grid">
+          {%- for product in collection.products -%}
+            {%- assign is_lazy = true -%}
+            {%- if forloop.index <= 4 -%}
+              {%- assign is_lazy = false -%}
+            {%- endif -%}
+            {% render 'product-card', product: product, lazy: is_lazy %}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <div class="pagination-wrapper">
+            {{ paginate | default_pagination }}
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}

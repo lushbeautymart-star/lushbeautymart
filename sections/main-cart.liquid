@@ -1,0 +1,252 @@
+<section class="lush-main-cart-page" id="LushMainCartPage">
+  <div class="page-width">
+    <!-- Header -->
+    <div class="cart-page-header">
+      <div class="cart-header-left">
+        <span class="cart-pill-badge">SHOPPING BAG</span>
+        <h1 class="cart-page-title">Review Your Cart</h1>
+      </div>
+      <div class="cart-header-right">
+        <span class="cart-item-count-pill" id="CartPageCountBadge">{{ cart.item_count }} {% if cart.item_count == 1 %}Item{% else %}Items{% endif %}</span>
+      </div>
+    </div>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-page-empty-wrap">
+        <div class="cart-page-empty-card">
+          <div class="empty-bag-animation">
+            <div class="empty-icon-circle">
+              <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="empty-eyebrow-badge">✨ LUXURY BEAUTY MART</span>
+          <h2 class="empty-headline">Your Shopping Bag is Empty</h2>
+          <p class="empty-subtitle">Discover premium skincare, professional makeup, luxury designer handbags and fragrances from our Nagpur flagship showroom.</p>
+
+          <div class="empty-cart-actions">
+            <a href="/collections/all" class="btn-start-shopping">
+              <span>🛍️ Explore All Collections</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <!-- Quick Category Discovery Chips -->
+          <div class="empty-cart-categories-strip">
+            <span class="categories-strip-label">Popular Categories:</span>
+            <div class="empty-category-chips">
+              <a href="/collections/all" class="empty-chip">💄 Makeup</a>
+              <a href="/collections/all" class="empty-chip">🧴 Skincare</a>
+              <a href="/collections/all" class="empty-chip">🌸 Fragrances</a>
+              <a href="/collections/all" class="empty-chip">👜 Luxury Bags</a>
+              <a href="/collections/all" class="empty-chip">💇‍♀️ Hair Care</a>
+              <a href="/collections/all" class="empty-chip">🎁 Special Combos</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- else -%}
+      {%- assign free_shipping_threshold = 49900 -%}
+      {%- assign delivery_charge = 4900 -%}
+      {%- assign cart_total = cart.total_price -%}
+      {%- if cart_total >= free_shipping_threshold -%}
+        {%- assign is_free_shipping = true -%}
+        {%- assign progress_pct = 100 -%}
+        {%- assign final_cart_total = cart_total -%}
+      {%- else -%}
+        {%- assign is_free_shipping = false -%}
+        {%- assign progress_pct = cart_total | times: 100 | divided_by: free_shipping_threshold -%}
+        {%- assign remaining_to_free = free_shipping_threshold | minus: cart_total -%}
+        {%- assign final_cart_total = cart_total | plus: delivery_charge -%}
+      {%- endif -%}
+
+      <!-- Free Shipping Animated Banner (₹499 Threshold) -->
+      <div class="cart-free-shipping-card">
+        <div class="shipping-progress-header">
+          <div class="shipping-msg-wrap">
+            <span class="shipping-truck-icon">🚚</span>
+            <span class="shipping-msg-text">
+              {%- if is_free_shipping -%}
+                <strong class="text-unlocked">🎉 Congratulations! You have unlocked 100% FREE Delivery on this order!</strong>
+              {%- else -%}
+                <span>Add <strong>{{ remaining_to_free | money }}</strong> more to unlock <strong>FREE Delivery!</strong> (Flat ₹49 under ₹499)</span>
+              {%- endif -%}
+            </span>
+          </div>
+          <span class="shipping-target-pill" style="{% if is_free_shipping %}background: #0F7A42; color: #FFFFFF;{% else %}background: rgba(197, 160, 89, 0.2); color: #8B6F3E;{% endif %} font-weight: 700;">
+            {%- if is_free_shipping -%}FREE DELIVERY UNLOCKED{%- else -%}FREE OVER ₹499{%- endif -%}
+          </span>
+        </div>
+        <div class="shipping-progress-track">
+          <div class="shipping-progress-bar" style="width: {{ progress_pct }}%;"></div>
+        </div>
+      </div>
+
+      <!-- Main Cart Layout Grid -->
+      <div class="cart-page-grid">
+        <!-- Left: Cart Items List -->
+        <div class="cart-page-items-col">
+          <div class="cart-items-card-panel">
+            <div class="cart-items-panel-header">
+              <span>Item Details</span>
+              <span class="text-right">Price</span>
+            </div>
+
+            <div class="cart-page-items-list" id="CartPageItemsList">
+              {%- for item in cart.items -%}
+                <div class="cart-page-item-row" data-line-key="{{ item.key }}" style="animation-delay: {{ forloop.index | times: 0.08 }}s;">
+                  <div class="item-img-box">
+                    <a href="{{ item.url }}">
+                      {%- if item.image -%}
+                        <img
+                          src="{{ item.image | image_url: width: 220 }}"
+                          alt="{{ item.title | escape }}"
+                          class="cart-row-img"
+                          loading="lazy"
+                          width="110"
+                          height="110"
+                        >
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'cart-placeholder-svg' }}
+                      {%- endif -%}
+                    </a>
+                  </div>
+
+                  <div class="item-details-box">
+                    <div class="item-title-row">
+                      <h3 class="item-title">
+                        <a href="{{ item.url }}">{{ item.product.title }}</a>
+                      </h3>
+                      <a href="/cart/change?line={{ forloop.index }}&quantity=0" class="btn-remove-item" title="Remove item" aria-label="Remove item">
+                        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.8" fill="none">
+                          <polyline points="3 6 5 6 21 6"></polyline>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                      </a>
+                    </div>
+
+                    {%- unless item.product.has_only_default_variant -%}
+                      <span class="item-variant-tag">{{ item.variant.title }}</span>
+                    {%- endunless -%}
+
+                    <div class="item-controls-row">
+                      <!-- Animated Stepper -->
+                      <div class="cart-qty-stepper">
+                        <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" class="btn-qty-step" aria-label="Decrease quantity">−</a>
+                        <span class="qty-display">{{ item.quantity }}</span>
+                        <a href="/cart/change?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" class="btn-qty-step" aria-label="Increase quantity">+</a>
+                      </div>
+
+                      <div class="item-price-wrap">
+                        <span class="item-final-price">{{ item.final_line_price | money }}</span>
+                        {%- if item.original_line_price > item.final_line_price -%}
+                          <span class="item-original-price">{{ item.original_line_price | money }}</span>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <!-- Order Note / Special Instructions -->
+            <div class="cart-order-note-wrap">
+              <label for="CartOrderNote" class="order-note-label">📝 Order Notes / Gift Message (Optional):</label>
+              <textarea id="CartOrderNote" name="note" class="order-note-input" placeholder="Special delivery instructions or custom packaging note...">{{ cart.note }}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Animated Luxury Order Summary & Checkout -->
+        <div class="cart-page-summary-col">
+          <div class="cart-summary-card">
+            <h3 class="summary-card-title">Order Summary</h3>
+
+            <!-- Promo Coupon Bar -->
+            <div class="cart-promo-box">
+              <div class="promo-input-group">
+                <input type="text" id="CartPageCouponInput" placeholder="Discount Code (e.g. LUSH10)" class="promo-input">
+                <button type="button" id="BtnApplyCartPageCoupon" class="btn-apply-promo">Apply</button>
+              </div>
+              <p class="promo-hint-text">✨ Extra discounts calculated at checkout</p>
+            </div>
+
+            <div class="summary-line-items">
+              <div class="summary-row">
+                <span>Bag Subtotal</span>
+                <strong>{{ cart.total_price | money }}</strong>
+              </div>
+              <div class="summary-row">
+                <span>Delivery Charges</span>
+                <span>
+                  {%- if is_free_shipping -%}
+                    <strong class="text-unlocked-badge" style="color: #0F7A42; font-weight: 800;">FREE</strong>
+                  {%- else -%}
+                    <strong style="color: #1F1610; font-weight: 700;">₹49</strong>
+                  {%- endif -%}
+                </span>
+              </div>
+              <div class="summary-row">
+                <span>Taxes & Packaging</span>
+                <span class="text-muted">Included</span>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-total-row">
+                <div class="total-label-box">
+                  <span class="total-title">Total Amount</span>
+                  <span class="total-sub">Includes all taxes</span>
+                </div>
+                <span class="total-amount-val">{{ final_cart_total | money }}</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="checkout-action-group">
+              <!-- Shopify Native Secure Checkout with Razorpay Magic Checkout Support -->
+              <form action="{{ routes.cart_url }}" method="post" id="cart">
+                <button type="submit" id="checkout" class="cart__checkout-button button btn-shimmer-checkout" name="checkout" data-checkout-button {% if cart.item_count == 0 %}disabled{% endif %}>
+                  <span class="btn-text">Proceed to Checkout</span>
+                  <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M5 12h14"></path>
+                      <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                  </span>
+                </button>
+              </form>
+
+            </div>
+
+            <!-- Trust & Security Strip -->
+            <div class="cart-trust-badges-strip">
+              <div class="cart-trust-item">
+                <span class="trust-icon">🔒</span>
+                <span>256-Bit Encrypted Secure Checkout</span>
+              </div>
+              <div class="cart-trust-item">
+                <span class="trust-icon">⚡</span>
+                <span>UPI, Cards, Net Banking & COD</span>
+              </div>
+              <div class="cart-trust-item">
+                <span class="trust-icon">📍</span>
+                <span>In-Store Pickup Available at Nagpur Store</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Cart",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,555 @@
+<header class="lush-header-sticky" id="LushHeader" style="background-color: {{ section.settings.bg_color | default: '#FFFFFF' }};">
+  <!-- TOP TIER: Main Branding & Actions Header Row -->
+  <div class="header-main-row">
+    <div class="page-width header-container">
+      <!-- Mobile: Hamburger Menu Button -->
+      <div class="header-mobile-toggle">
+        <button type="button" class="btn-hamburger" id="BtnMobileMenuToggle" aria-label="Open menu" title="Open menu" style="color: {{ section.settings.text_color | default: '#1F1610' }};">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- LEFT: Brand Logo / Wordmark -->
+      <div class="header-logo-wrap">
+        <a href="/" class="header-brand-link">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 160 }}"
+              alt="{{ section.settings.store_title | default: shop.name | escape }}"
+              class="header-logo-img"
+              width="{{ section.settings.logo_width | default: 42 }}"
+              height="{{ section.settings.logo_width | default: 42 }}"
+            >
+          {%- else -%}
+            <div class="header-logo-svg-fallback" style="width: {{ section.settings.logo_width | default: 42 }}px; height: {{ section.settings.logo_width | default: 42 }}px; border-radius: 50%; background: linear-gradient(135deg, #C5A059 0%, #8B6F3E 100%); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 800; font-family: 'Playfair Display', Georgia, serif; font-size: 15px; letter-spacing: 0.5px; box-shadow: 0 3px 10px rgba(197, 160, 89, 0.25);">LBM</div>
+          {%- endif -%}
+          <div class="header-brand-text">
+            <span class="brand-title" style="color: {{ section.settings.text_color | default: '#1F1610' }};">{{ section.settings.store_title | default: "LUSH BEAUTY MART" }}</span>
+            {%- if section.settings.store_tagline != blank -%}
+              <span class="brand-tagline">{{ section.settings.store_tagline }}</span>
+            {%- endif -%}
+          </div>
+        </a>
+      </div>
+
+      <!-- CENTER: Luxury Live Search Bar (Desktop) -->
+      <div class="header-search-bar-wrap" data-open-search role="button" tabindex="0" aria-label="Open Product Search">
+        <div class="header-search-input-mock">
+          <svg class="mock-search-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" fill="none">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+          </svg>
+          <span class="mock-search-placeholder">Search skincare, lipsticks, fragrances, K-Beauty...</span>
+          <span class="mock-search-btn">SEARCH</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Action Icons -->
+      <div class="header-actions">
+        <!-- Search Icon (Mobile Only) -->
+        {%- if section.settings.show_search -%}
+          <button type="button" class="header-action-btn mobile-search-trigger" data-open-search title="Search products" aria-label="Search products" style="color: {{ section.settings.text_color | default: '#1F1610' }};">
+            <span class="action-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7.5"></circle>
+                <line x1="21" y1="21" x2="16.5" y2="16.5"></line>
+              </svg>
+            </span>
+          </button>
+        {%- endif -%}
+
+        <!-- Wishlist -->
+        {%- if section.settings.show_wishlist -%}
+          <button type="button" class="header-action-btn header-wishlist-btn" data-open-wishlist title="View wishlist" aria-label="View wishlist" style="color: {{ section.settings.text_color | default: '#1F1610' }};">
+            <span class="action-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="action-badge wishlist-badge" data-wishlist-count style="display: none;">0</span>
+            </span>
+          </button>
+        {%- endif -%}
+
+        <!-- Account (Desktop only — on mobile use bottom nav or hamburger) -->
+        {%- if section.settings.show_account -%}
+          <a href="{% if customer %}/account{% else %}/account/login{% endif %}" class="header-action-btn header-account-btn" title="Open account" aria-label="Open account" style="color: {{ section.settings.text_color | default: '#1F1610' }};">
+            <span class="action-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+          </a>
+        {%- endif -%}
+
+        <!-- Cart -->
+        {%- if section.settings.show_cart -%}
+          <button type="button" class="header-action-btn header-cart-btn" data-open-cart title="View cart" aria-label="View cart" style="color: {{ section.settings.text_color | default: '#1F1610' }};">
+            <span class="action-icon-wrap">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-2z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="action-badge cart-badge" data-cart-count {% if cart.item_count == 0 %}style="display: none;"{% endif %}>
+                {%- if cart.item_count > 99 -%}99+{%- else -%}{{ cart.item_count }}{%- endif -%}
+              </span>
+            </span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM TIER: Dedicated Full-Width Collection Navigation Bar ("Neche Block") -->
+  <nav class="header-bottom-nav-bar" aria-label="Primary Collections Navigation">
+    <div class="page-width header-bottom-nav-container">
+      <ul class="nav-links-list">
+        {%- assign use_custom_menu = section.settings.use_custom_menu -%}
+        {%- assign nav_menu = linklists[section.settings.menu] -%}
+        {%- if use_custom_menu and nav_menu != blank and nav_menu.links.size > 0 -%}
+          {%- for link in nav_menu.links -%}
+            <li class="nav-item-wrap{% if link.links != blank %} has-dropdown{% endif %}">
+              <a href="{{ link.url }}" class="nav-item-link{% if link.active %} active{% endif %}">
+                <span>{{ link.title | upcase }}</span>
+                {%- if link.links != blank -%}<span class="dropdown-chevron">▾</span>{%- endif -%}
+              </a>
+              {%- if link.links != blank -%}
+                <ul class="header-dropdown-menu">
+                  {%- for child_link in link.links -%}
+                    <li class="{% if child_link.links != blank %}has-sub-dropdown{% endif %}">
+                      <a href="{{ child_link.url }}" class="header-dropdown-link{% if child_link.active %} active{% endif %}">
+                        {{ child_link.title }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <!-- 1. Skincare Mega Dropdown -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections/skincare" class="nav-item-link">
+              <span>SKINCARE</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections/skincare" class="header-dropdown-link header-dropdown-all">✨ View All Skincare (162)</a></li>
+              <li><a href="/collections/face-wash-cleansers" class="header-dropdown-link">Face Wash & Cleansers (53)</a></li>
+              <li><a href="/collections/face-serums" class="header-dropdown-link">Face Serums (38)</a></li>
+              <li><a href="/collections/moisturizers-face-creams" class="header-dropdown-link">Moisturizers & Face Creams (28)</a></li>
+              <li><a href="/collections/sunscreens" class="header-dropdown-link">Sunscreens SPF 50+ (51)</a></li>
+              <li><a href="/collections/toners" class="header-dropdown-link">Toners & Mists (11)</a></li>
+              <li><a href="/collections/face-masks" class="header-dropdown-link">Face Masks (4)</a></li>
+              <li><a href="/collections/acne-blemish-care" class="header-dropdown-link">Acne & Blemish Care (33)</a></li>
+              <li><a href="/collections/brightening-vitamin-c" class="header-dropdown-link">Brightening & Vitamin C (64)</a></li>
+              <li><a href="/collections/korean-skincare" class="header-dropdown-link text-gold">🌿 Korean Skincare (36)</a></li>
+            </ul>
+          </li>
+
+          <!-- 2. Makeup Mega Dropdown -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections/makeup" class="nav-item-link">
+              <span>MAKEUP</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections/makeup" class="header-dropdown-link header-dropdown-all">✨ View All Makeup (67)</a></li>
+              <li><a href="/collections/lipsticks" class="header-dropdown-link">Lipsticks (30)</a></li>
+              <li><a href="/collections/lip-care" class="header-dropdown-link">Lip Care & Balms (15)</a></li>
+              <li><a href="/collections/foundation-base-makeup" class="header-dropdown-link">Foundation & Base Makeup (9)</a></li>
+              <li><a href="/collections/concealers" class="header-dropdown-link">Concealers (1)</a></li>
+              <li><a href="/collections/bb-cc-cream" class="header-dropdown-link">BB / CC Cream (1)</a></li>
+              <li><a href="/collections/blush-bronzer-highlighter" class="header-dropdown-link">Blush, Bronzer & Highlighter (1)</a></li>
+              <li><a href="/collections/eye-makeup" class="header-dropdown-link">Eye Makeup & Kajal (10)</a></li>
+            </ul>
+          </li>
+
+          <!-- 3. Haircare Mega Dropdown -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections/haircare" class="nav-item-link">
+              <span>HAIRCARE</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections/haircare" class="header-dropdown-link header-dropdown-all">✨ View All Haircare (35)</a></li>
+              <li><a href="/collections/shampoos" class="header-dropdown-link">Shampoos (26)</a></li>
+              <li><a href="/collections/conditioners" class="header-dropdown-link">Conditioners (1)</a></li>
+              <li><a href="/collections/hair-masks" class="header-dropdown-link">Hair Masks & Spas (1)</a></li>
+              <li><a href="/collections/hair-serums" class="header-dropdown-link">Hair Serums (3)</a></li>
+              <li><a href="/collections/hair-oils" class="header-dropdown-link">Hair Oils (2)</a></li>
+              <li><a href="/collections/hair-growth-anti-hair-fall" class="header-dropdown-link">Hair Growth & Anti-Fall (4)</a></li>
+              <li><a href="{% if collections['vgr'] != blank %}{{ collections['vgr'].url }}{% else %}/collections/all?filter.p.vendor=VGR{% endif %}" class="header-dropdown-link text-gold font-bold">✨ Hair Styling Appliances (VGR)</a></li>
+              <li><a href="{% if collections['skin-cottage'] != blank %}{{ collections['skin-cottage'].url }}{% else %}/collections/all?filter.p.vendor=Skin+Cottage{% endif %}" class="header-dropdown-link font-bold" style="color: #2D6A4F;">✨ Skin Cottage</a></li>
+              <li><a href="{% if collections['rasasi'] != blank %}{{ collections['rasasi'].url }}{% else %}/collections/all?filter.p.vendor=Rasasi{% endif %}" class="header-dropdown-link font-bold" style="color: #9C7A28;">✨ Rasasi Perfumes</a></li>
+              <li><a href="{% if collections['possibility'] != blank %}{{ collections['possibility'].url }}{% else %}/collections/all?filter.p.vendor=Possibility{% endif %}" class="header-dropdown-link font-bold" style="color: #A4133C;">✨ Possibility</a></li>
+              <li><a href="{% if collections['syoss'] != blank %}{{ collections['syoss'].url }}{% else %}/collections/all?filter.p.vendor=Syoss{% endif %}" class="header-dropdown-link font-bold" style="color: #B33939;">✨ Syoss Haircare</a></li>
+              <li><a href="{% if collections['gliss'] != blank %}{{ collections['gliss'].url }}{% else %}/collections/all?filter.p.vendor=Gliss{% endif %}" class="header-dropdown-link font-bold" style="color: #C5A059;">✨ Gliss Hair Repair</a></li>
+            </ul>
+          </li>
+
+          <!-- 4. Bodycare Mega Dropdown -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections/bodycare" class="nav-item-link">
+              <span>BODYCARE</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections/bodycare" class="header-dropdown-link header-dropdown-all">✨ View All Bodycare (71)</a></li>
+              <li><a href="/collections/body-wash-shower-gel" class="header-dropdown-link">Body Wash & Shower Gel (26)</a></li>
+              <li><a href="/collections/body-lotions" class="header-dropdown-link">Body Lotions (24)</a></li>
+              <li><a href="/collections/body-creams" class="header-dropdown-link">Body Creams & Butters (6)</a></li>
+              <li><a href="/collections/talc-body-powder" class="header-dropdown-link">Talc & Body Powder (2)</a></li>
+            </ul>
+          </li>
+
+          <!-- 5. Fragrance Mega Dropdown -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections/fragrance" class="nav-item-link">
+              <span>FRAGRANCE</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections/fragrance" class="header-dropdown-link header-dropdown-all">✨ View All Fragrances (25)</a></li>
+              <li><a href="/collections/perfumes-for-men" class="header-dropdown-link">Perfumes for Men (9)</a></li>
+              <li><a href="/collections/perfumes-for-women" class="header-dropdown-link">Perfumes for Women (6)</a></li>
+              <li><a href="/collections/unisex-perfumes" class="header-dropdown-link">Unisex Perfumes (13)</a></li>
+              <li><a href="/collections/eau-de-parfum" class="header-dropdown-link">Eau de Parfum (10)</a></li>
+              <li><a href="/collections/eau-de-toilette" class="header-dropdown-link">Eau de Toilette (6)</a></li>
+              <li><a href="/collections/premium-fragrances" class="header-dropdown-link text-gold">👑 Premium Fragrances (12)</a></li>
+            </ul>
+          </li>
+
+          <!-- BRANDS Mega Dropdown (Nykaa / Sephora Style) -->
+          <li class="nav-item-wrap has-dropdown">
+            <a href="/collections" class="nav-item-link" style="color: #C5A059; font-weight: 800;">
+              <span>BRANDS</span>
+              <span class="dropdown-chevron">▾</span>
+            </a>
+            <ul class="header-dropdown-menu">
+              <li><a href="/collections" class="header-dropdown-link header-dropdown-all text-gold font-bold">👑 View All Brands Directory (A-Z) →</a></li>
+              <li><a href="{% if collections['skin1004'] != blank %}{{ collections['skin1004'].url }}{% elsif collections['centella'] != blank %}{{ collections['centella'].url }}{% else %}/collections/all?filter.p.vendor=SKIN1004{% endif %}" class="header-dropdown-link font-bold text-gold">✨ SKIN1004 Madagascar Centella</a></li>
+              <li><a href="{% if collections['vgr'] != blank %}{{ collections['vgr'].url }}{% else %}/collections/all?filter.p.vendor=VGR{% endif %}" class="header-dropdown-link font-bold text-gold">✨ VGR Professional Appliances</a></li>
+              <li><a href="/collections/minimalist" class="header-dropdown-link">Minimalist</a></li>
+              <li><a href="/collections/the-ordinary" class="header-dropdown-link">The Ordinary</a></li>
+              <li><a href="/collections/dot-and-key" class="header-dropdown-link">Dot & Key</a></li>
+              <li><a href="/collections/cetaphil" class="header-dropdown-link">Cetaphil</a></li>
+              <li><a href="/collections/laneige" class="header-dropdown-link">Laneige</a></li>
+              <li><a href="/collections/mac-cosmetics" class="header-dropdown-link">M·A·C Cosmetics</a></li>
+              <li><a href="/collections/kay-beauty" class="header-dropdown-link">Kay Beauty</a></li>
+              <li><a href="/collections/lakme" class="header-dropdown-link">Lakmé</a></li>
+              <li><a href="/collections/loreal-paris" class="header-dropdown-link">L'Oréal Paris</a></li>
+              <li><a href="/collections/elf-cosmetics" class="header-dropdown-link">e.l.f. Cosmetics</a></li>
+              <li><a href="/collections/charlotte-tilbury" class="header-dropdown-link">Charlotte Tilbury</a></li>
+              <li><a href="/collections/kerastase" class="header-dropdown-link">Kérastase</a></li>
+              <li><a href="/collections/loreal-professionnel" class="header-dropdown-link">L'Oréal Professionnel</a></li>
+              <li><a href="/collections/dove" class="header-dropdown-link">Dove</a></li>
+              <li><a href="/collections/bath-and-body-works" class="header-dropdown-link">Bath & Body Works</a></li>
+              <li><a href="/collections/love-beauty-and-planet" class="header-dropdown-link">Love Beauty & Planet</a></li>
+            </ul>
+          </li>
+
+          <!-- 6. Tumblers & Drinkware -->
+          <li>
+            <a href="/collections/tumblers-drinkware" class="nav-item-link">
+              <span>DRINKWARE</span>
+            </a>
+          </li>
+
+          <!-- 7. Bestsellers -->
+          <li>
+            <a href="/collections/bestsellers" class="nav-item-link">
+              <span>BESTSELLERS</span>
+            </a>
+          </li>
+
+          <!-- 8. Trending -->
+          <li>
+            <a href="/collections/trending" class="nav-item-link">
+              <span>TRENDING</span>
+            </a>
+          </li>
+
+          <!-- 9. Offers & Deals -->
+          <li>
+            <a href="/collections/offers-deals" class="nav-item-link nav-item-offers">
+              <span>OFFERS</span>
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile Navigation Drawer with Accordion Submenus -->
+  <div class="mobile-nav-drawer" id="MobileNavDrawer" aria-hidden="true">
+    <div class="mobile-nav-backdrop" id="BtnCloseMobileMenu"></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-header">
+        <div class="header-brand-link">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 160 }}"
+              alt="{{ section.settings.store_title | default: shop.name | escape }}"
+              class="header-logo-img"
+              width="36"
+              height="36"
+            >
+          {%- else -%}
+            <div class="header-logo-svg-fallback" style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #C5A059 0%, #8B6F3E 100%); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 800; font-family: 'Playfair Display', Georgia, serif; font-size: 13px; letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(197, 160, 89, 0.25);">LBM</div>
+          {%- endif -%}
+          <div class="header-brand-text">
+            <span class="brand-title" style="font-size: 1.05rem;">{{ section.settings.store_title | default: "LUSH BEAUTY MART" }}</span>
+            <span class="brand-tagline" style="font-size: 0.5rem;">{{ section.settings.store_tagline | default: "WHERE BEAUTY MEETS QUALITY" }}</span>
+          </div>
+        </div>
+        <button type="button" class="btn-close-mobile-nav" id="BtnCloseMobileNavX" aria-label="Close Navigation">&times;</button>
+      </div>
+
+      <div class="mobile-nav-body">
+        <!-- Quick Featured Badges Row on Mobile -->
+        <div class="mobile-featured-pills">
+          <a href="/collections/bestsellers" class="mobile-badge-pill">🔥 Bestsellers (22)</a>
+          <a href="/collections/trending" class="mobile-badge-pill">✨ Trending (26)</a>
+          <a href="/collections/new-arrivals" class="mobile-badge-pill">⭐ New (5)</a>
+          <a href="/collections/premium-collection" class="mobile-badge-pill">💎 Premium (33)</a>
+        </div>
+
+        {%- comment -%} Loyalty Wallet Badge — shown only to logged-in customers {%- endcomment -%}
+        {%- render 'loyalty-points-badge' -%}
+
+        <ul class="mobile-nav-links">
+          <!-- 1. Mobile Skincare Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections/skincare" class="mobile-nav-link">SKINCARE (162)</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections/skincare" class="mobile-sublink font-bold text-gold">✨ View All Skincare</a></li>
+              <li><a href="{% if collections['skin-cottage'] != blank %}{{ collections['skin-cottage'].url }}{% else %}/collections/all?filter.p.vendor=Skin+Cottage{% endif %}" class="mobile-sublink font-bold" style="color: #2D6A4F;">✨ Skin Cottage</a></li>
+              <li><a href="{% if collections['rasasi'] != blank %}{{ collections['rasasi'].url }}{% else %}/collections/all?filter.p.vendor=Rasasi{% endif %}" class="mobile-sublink font-bold" style="color: #9C7A28;">✨ Rasasi Perfumes</a></li>
+              <li><a href="{% if collections['possibility'] != blank %}{{ collections['possibility'].url }}{% else %}/collections/all?filter.p.vendor=Possibility{% endif %}" class="mobile-sublink font-bold" style="color: #A4133C;">✨ Possibility</a></li>
+              <li><a href="{% if collections['syoss'] != blank %}{{ collections['syoss'].url }}{% else %}/collections/all?filter.p.vendor=Syoss{% endif %}" class="mobile-sublink font-bold" style="color: #B33939;">✨ Syoss Haircare</a></li>
+              <li><a href="{% if collections['gliss'] != blank %}{{ collections['gliss'].url }}{% else %}/collections/all?filter.p.vendor=Gliss{% endif %}" class="mobile-sublink font-bold" style="color: #C5A059;">✨ Gliss Hair Repair</a></li>
+              <li><a href="/collections/face-wash-cleansers" class="mobile-sublink">Face Wash & Cleansers (53)</a></li>
+              <li><a href="/collections/face-serums" class="mobile-sublink">Face Serums (38)</a></li>
+              <li><a href="/collections/moisturizers-face-creams" class="mobile-sublink">Moisturizers & Creams (28)</a></li>
+              <li><a href="/collections/sunscreens" class="mobile-sublink">Sunscreens (51)</a></li>
+              <li><a href="/collections/toners" class="mobile-sublink">Toners (11)</a></li>
+              <li><a href="/collections/face-masks" class="mobile-sublink">Face Masks (4)</a></li>
+              <li><a href="/collections/acne-blemish-care" class="mobile-sublink">Acne & Blemish Care (33)</a></li>
+              <li><a href="/collections/brightening-vitamin-c" class="mobile-sublink">Brightening & Vitamin C (64)</a></li>
+              <li><a href="/collections/korean-skincare" class="mobile-sublink text-gold">🌿 Korean Skincare (36)</a></li>
+            </ul>
+          </li>
+
+          <!-- 2. Mobile Makeup Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections/makeup" class="mobile-nav-link">MAKEUP (67)</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections/makeup" class="mobile-sublink font-bold text-gold">✨ View All Makeup</a></li>
+              <li><a href="/collections/lipsticks" class="mobile-sublink">Lipsticks (30)</a></li>
+              <li><a href="/collections/lip-care" class="mobile-sublink">Lip Care (15)</a></li>
+              <li><a href="/collections/foundation-base-makeup" class="mobile-sublink">Foundation & Base (9)</a></li>
+              <li><a href="/collections/concealers" class="mobile-sublink">Concealers (1)</a></li>
+              <li><a href="/collections/bb-cc-cream" class="mobile-sublink">BB / CC Cream (1)</a></li>
+              <li><a href="/collections/blush-bronzer-highlighter" class="mobile-sublink">Blush & Highlighter (1)</a></li>
+              <li><a href="/collections/eye-makeup" class="mobile-sublink">Eye Makeup (10)</a></li>
+            </ul>
+          </li>
+
+          <!-- 3. Mobile Haircare Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections/haircare" class="mobile-nav-link">HAIRCARE (35)</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections/haircare" class="mobile-sublink font-bold text-gold">✨ View All Haircare</a></li>
+              <li><a href="/collections/shampoos" class="mobile-sublink">Shampoos (26)</a></li>
+              <li><a href="/collections/conditioners" class="mobile-sublink">Conditioners (1)</a></li>
+              <li><a href="/collections/hair-masks" class="mobile-sublink">Hair Masks (1)</a></li>
+              <li><a href="/collections/hair-serums" class="mobile-sublink">Hair Serums (3)</a></li>
+              <li><a href="/collections/hair-oils" class="mobile-sublink">Hair Oils (2)</a></li>
+              <li><a href="/collections/hair-growth-anti-hair-fall" class="mobile-sublink">Hair Growth & Anti-Fall (4)</a></li>
+              <li><a href="{% if collections['vgr'] != blank %}{{ collections['vgr'].url }}{% else %}/collections/all?filter.p.vendor=VGR{% endif %}" class="mobile-sublink text-gold font-bold">✨ Hair Styling Appliances (VGR)</a></li>
+            </ul>
+          </li>
+
+          <!-- 4. Mobile Bodycare Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections/bodycare" class="mobile-nav-link">BODYCARE (71)</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections/bodycare" class="mobile-sublink font-bold text-gold">✨ View All Bodycare</a></li>
+              <li><a href="/collections/body-wash-shower-gel" class="mobile-sublink">Body Wash & Shower Gel (26)</a></li>
+              <li><a href="/collections/body-lotions" class="mobile-sublink">Body Lotions (24)</a></li>
+              <li><a href="/collections/body-creams" class="mobile-sublink">Body Creams & Butters (6)</a></li>
+              <li><a href="/collections/talc-body-powder" class="mobile-sublink">Talc & Body Powder (2)</a></li>
+            </ul>
+          </li>
+
+          <!-- 5. Mobile Fragrance Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections/fragrance" class="mobile-nav-link">FRAGRANCE (25)</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections/fragrance" class="mobile-sublink font-bold text-gold">✨ View All Fragrances</a></li>
+              <li><a href="/collections/perfumes-for-men" class="mobile-sublink">Perfumes for Men (9)</a></li>
+              <li><a href="/collections/perfumes-for-women" class="mobile-sublink">Perfumes for Women (6)</a></li>
+              <li><a href="/collections/unisex-perfumes" class="mobile-sublink">Unisex Perfumes (13)</a></li>
+              <li><a href="/collections/eau-de-parfum" class="mobile-sublink">Eau de Parfum (10)</a></li>
+              <li><a href="/collections/eau-de-toilette" class="mobile-sublink">Eau de Toilette (6)</a></li>
+              <li><a href="/collections/premium-fragrances" class="mobile-sublink text-gold">👑 Premium Fragrances (12)</a></li>
+            </ul>
+          </li>
+
+          <!-- Mobile BRANDS Directory Accordion -->
+          <li class="mobile-nav-item has-accordion">
+            <div class="mobile-nav-row">
+              <a href="/collections" class="mobile-nav-link" style="color: #C5A059; font-weight: 800;">🌟 SHOP BY BRAND</a>
+              <button type="button" class="mobile-accordion-toggle" aria-label="Toggle Submenu">+</button>
+            </div>
+            <ul class="mobile-sublinks" style="display: none;">
+              <li><a href="/collections" class="mobile-sublink font-bold text-gold">👑 View All Brands Directory (A-Z) →</a></li>
+              <li><a href="{% if collections['skin1004'] != blank %}{{ collections['skin1004'].url }}{% elsif collections['centella'] != blank %}{{ collections['centella'].url }}{% else %}/collections/all?filter.p.vendor=SKIN1004{% endif %}" class="mobile-sublink font-bold text-gold">✨ SKIN1004 Madagascar Centella</a></li>
+              <li><a href="{% if collections['vgr'] != blank %}{{ collections['vgr'].url }}{% else %}/collections/all?filter.p.vendor=VGR{% endif %}" class="mobile-sublink font-bold text-gold">✨ VGR Professional Appliances</a></li>
+              <li><a href="/collections/minimalist" class="mobile-sublink">Minimalist</a></li>
+              <li><a href="/collections/the-ordinary" class="mobile-sublink">The Ordinary</a></li>
+              <li><a href="/collections/dot-and-key" class="mobile-sublink">Dot & Key</a></li>
+              <li><a href="/collections/cetaphil" class="mobile-sublink">Cetaphil</a></li>
+              <li><a href="/collections/laneige" class="mobile-sublink">Laneige</a></li>
+              <li><a href="/collections/mac-cosmetics" class="mobile-sublink">M·A·C Cosmetics</a></li>
+              <li><a href="/collections/kay-beauty" class="mobile-sublink">Kay Beauty</a></li>
+              <li><a href="/collections/lakme" class="mobile-sublink">Lakmé</a></li>
+              <li><a href="/collections/loreal-paris" class="mobile-sublink">L'Oréal Paris</a></li>
+              <li><a href="/collections/elf-cosmetics" class="mobile-sublink">e.l.f. Cosmetics</a></li>
+              <li><a href="/collections/charlotte-tilbury" class="mobile-sublink">Charlotte Tilbury</a></li>
+              <li><a href="/collections/kerastase" class="mobile-sublink">Kérastase</a></li>
+              <li><a href="/collections/loreal-professionnel" class="mobile-sublink">L'Oréal Professionnel</a></li>
+              <li><a href="/collections/dove" class="mobile-sublink">Dove</a></li>
+              <li><a href="/collections/bath-and-body-works" class="mobile-sublink">Bath & Body Works</a></li>
+              <li><a href="/collections/love-beauty-and-planet" class="mobile-sublink">Love Beauty & Planet</a></li>
+            </ul>
+          </li>
+
+          <!-- 6. Mobile Tumblers & Drinkware -->
+          <li class="mobile-nav-item">
+            <a href="/collections/tumblers-drinkware" class="mobile-nav-link">TUMBLERS & DRINKWARE (1)</a>
+          </li>
+
+          <!-- 7. Mobile Offers -->
+          <li class="mobile-nav-item">
+            <a href="/collections/offers-deals" class="mobile-nav-link mobile-offers-link" style="color: #B43422; font-weight: 800;">OFFERS & DEALS 🏷️</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Custom Brand Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 28,
+      "max": 90,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo Max Width",
+      "default": 42
+    },
+    {
+      "type": "text",
+      "id": "store_title",
+      "label": "Store Name",
+      "default": "LUSH BEAUTY MART"
+    },
+    {
+      "type": "text",
+      "id": "store_tagline",
+      "label": "Store Tagline",
+      "default": "WHERE BEAUTY MEETS QUALITY"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_menu",
+      "label": "Use Custom Navigation Menu from Admin",
+      "default": false,
+      "info": "When unchecked, the built-in full 43-collection hierarchy is active automatically."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "header",
+      "content": "Action Icons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show Live Search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wishlist",
+      "label": "Show Wishlist",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show Account Link",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart",
+      "label": "Show Shopping Bag",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Header Background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Header Text / Icon Color",
+      "default": "#1F1610"
+    }
+  ]
+}
+{% endschema %}

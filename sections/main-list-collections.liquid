@@ -1,0 +1,1550 @@
+{% comment %}
+  Lush Beauty Mart — Luxury All Collections & Departments Catalog
+  Clean 2-col (mobile) to 4-col (desktop) grid with high contrast and perfect image containment
+{% endcomment %}
+
+<section class="lush-all-collections-page" style="padding: 30px 0 60px; background: #FAF7F2; min-height: 70vh;">
+  <div class="page-width" style="max-width: 1280px; margin: 0 auto; padding: 0 16px;">
+    <!-- Section Header -->
+    <div style="text-align: center; max-width: 700px; margin: 0 auto 36px;">
+      <span style="display: inline-block; padding: 4px 14px; background: rgba(197, 160, 89, 0.15); border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 999px; font-size: 0.72rem; font-weight: 800; color: #8B6F3E; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 10px;">
+        ✨ CURATED DEPARTMENTS
+      </span>
+      <h1 style="font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; color: #1F1610; margin: 0 0 10px; line-height: 1.2;">
+        {{ section.settings.title | default: 'All Collections & Categories' }}
+      </h1>
+      <p style="font-size: 0.88rem; color: #6E5E52; margin: 0; line-height: 1.5;">
+        {{ section.settings.subtitle | default: 'Browse our complete catalog of genuine beauty, skincare, luxury fragrances, and designer handbags.' }}
+      </p>
+    </div>
+
+    <!-- Responsive Collections Grid -->
+    <div class="collections-grid-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+
+      <!-- VGR Professional Brand Collection Card (Smart Fallback) -->
+      {%- if collections['vgr'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <!-- Image Area -->
+          <a href="/collections/all?filter.p.vendor=VGR" style="display: block; position: relative; background: #FDFCFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'vgr-v-595-3-barrel-hair-curler-green.jpg' | asset_url }}"
+              alt="VGR Professional Appliances"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <!-- Item Count Badge -->
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(31, 22, 16, 0.85); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              ✨ Official Brand Partner
+            </span>
+          </a>
+
+          <!-- Content Area -->
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">
+                LUSH BRAND COLLECTION
+              </span>
+              <img src="{{ 'rasasi-logo.png' | asset_url }}" alt="Rasasi Perfumes" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=VGR" style="color: #1F1610; text-decoration: none;">VGR Professional</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Premium styling tools, triple barrel wave curlers, and professional grooming appliances.
+            </p>
+
+            <!-- Button -->
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=VGR" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1F1610; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore VGR Collection</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Skin Cottage Brand Collection Card -->
+      {%- if collections['skin-cottage'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Skin+Cottage" style="display: block; position: relative; background: #F4FBF7; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'skin-cottage-shower-gel-peach-essence-400ml.jpg' | asset_url }}"
+              alt="Skin Cottage Luxury Body Care"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(27, 67, 50, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🌿 17 Authentic Products
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #2D6A4F; text-transform: uppercase; letter-spacing: 0.05em;">
+                LUSH BRAND COLLECTION
+              </span>
+              <img src="{{ 'skin-cottage-logo.png' | asset_url }}" alt="Skin Cottage" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Skin+Cottage" style="color: #1F1610; text-decoration: none;">Skin Cottage</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Malaysian luxury botanical shower gels, body scrubs, and restorative moisture care.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Skin+Cottage" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1B4332; color: #95D5B2; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Skin Cottage (17)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Rasasi Brand Collection Card -->
+      {%- if collections['rasasi'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Rasasi" style="display: block; position: relative; background: #181410; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ '3q-rasasi-chastity-talc-powder-355ml.jpg' | asset_url }}"
+              alt="Rasasi Fine Perfumes Dubai"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(197, 160, 89, 0.9); color: #1F1610; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 4 Authentic Fragrances
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              LUSH BRAND COLLECTION
+            </span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Rasasi" style="color: #1F1610; text-decoration: none;">Rasasi Perfumes</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Elite Dubai & French fine perfumery, Hawas, Shuhrah, Daarej & luxury perfumed talcs.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Rasasi" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1F1610; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Rasasi (4)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Possibility Brand Collection Card -->
+      {%- if collections['possibility'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Possibility" style="display: block; position: relative; background: #FFF5F7; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'possibility-pink-champagne-sorbet-shower-gel-525ml.jpg' | asset_url }}"
+              alt="Possibility London Gourmet Bath"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(164, 19, 60, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🍓 4 Gourmet Varieties
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <span style="font-size: 0.68rem; font-weight: 800; color: #A4133C; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              LUSH BRAND COLLECTION
+            </span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Possibility" style="color: #1F1610; text-decoration: none;">Possibility of London</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Indulgent 3-in-1 ultra-rich body wash, bubble bath, and shampoo crème formulations.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Possibility" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #590D22; color: #FFCCD5; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Possibility (4)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Syoss Brand Collection Card -->
+      {%- if collections['syoss'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Syoss" style="display: block; position: relative; background: #0D0D0D; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'syoss-keratin-shampoo-440ml.jpg' | asset_url }}"
+              alt="Syoss Salon Performance"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(229, 9, 20, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              ✨ 5 Professional Shampoos
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <span style="font-size: 0.68rem; font-weight: 800; color: #1F1610; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+              LUSH BRAND COLLECTION
+            </span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Syoss" style="color: #1F1610; text-decoration: none;">Syoss Haircare</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Japanese salon professional performance keratin, repair, and rice smoothing shampoos.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Syoss" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0D0D0D; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Syoss (5)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Gliss Brand Collection Card -->
+      {%- if collections['gliss'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Gliss" style="display: block; position: relative; background: #141414; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'gliss-total-repair-shampoo-400ml.jpg' | asset_url }}"
+              alt="Schwarzkopf Gliss Hair Repair"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(229, 169, 60, 0.9); color: #141414; font-size: 0.7rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🌟 8 Keratin Formulas
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #E5A93C; text-transform: uppercase; letter-spacing: 0.05em;">
+                LUSH BRAND COLLECTION
+              </span>
+              <img src="{{ 'gliss-logo.png' | asset_url }}" alt="Schwarzkopf Gliss" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Gliss" style="color: #1F1610; text-decoration: none;">Gliss Hair Repair</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Schwarzkopf liquid keratin deep reconstruction shampoos, conditioners, and split-end therapy.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Gliss" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #141414; color: #E5A93C; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Gliss (8)</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Versace Brand Collection Card -->
+      {%- if collections['versace'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Versace" style="display: block; position: relative; background: #0B132B; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'versace-collection-banner.jpg' | asset_url }}" alt="Versace Milano Parfums" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(11, 19, 43, 0.92); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 Italian Haute Couture
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'versace-logo.png' | asset_url }}" alt="Versace" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Versace" style="color: #1F1610; text-decoration: none;">Versace</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Legendary Italian luxury fragrances, Versace Eros, Dylan Blue, Bright Crystal &amp; Crystal Noir.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Versace" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0B132B; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Versace</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Nivea Brand Collection Card -->
+      {%- if collections['nivea'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Nivea" style="display: block; position: relative; background: #002B7F; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'nivea-collection-banner.jpg' | asset_url }}" alt="Nivea Skincare" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(0, 43, 127, 0.92); color: #8BB8FF; border: 1px solid rgba(139, 184, 255, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🇩🇪 German Dermatological Care
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #002B7F; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'nivea-logo.png' | asset_url }}" alt="Nivea" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Nivea" style="color: #1F1610; text-decoration: none;">Nivea</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              World's #1 moisture brand, Nivea Crème, Nivea Soft, 48H Body Milk &amp; Men Deep.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Nivea" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #002B7F; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Nivea</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Sanfe Brand Collection Card -->
+      {%- if collections['sanfe'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #FBCFE8; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(244, 63, 94, 0.08);">
+          <a href="/collections/all?filter.p.vendor=Sanfe" style="display: block; position: relative; background: linear-gradient(135deg, #4A0E2E 0%, #7B1E4E 50%, #2B071B 100%); aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'sanfe-logo.png' | asset_url }}" alt="Sanfe Body Care" style="max-width: 80%; max-height: 70%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'sanfe-logo.svg' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(74, 14, 46, 0.92); color: #F9A8D4; border: 1px solid rgba(244, 114, 182, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              ✨ Body De-Tan &amp; Intimate Care
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #FFF1F2;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #BE123C; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'sanfe-logo.png' | asset_url }}" alt="Sanfe" style="max-height: 20px; width: auto; object-fit: contain;" onerror="this.onerror=null; this.src='{{ 'sanfe-logo.svg' | asset_url }}';">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Sanfe" style="color: #1F1610; text-decoration: none;">Sanfe</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #701A40; line-height: 1.4; margin: 0 0 14px;">
+              Targeted body brightening, Glycolic Acid de-tan lotions with SPF 30 &amp; intimate wellness care.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Sanfe" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #7B1E4E; color: #FDF2F8; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Sanfe</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Neutrogena Brand Collection Card -->
+      {%- if collections['neutrogena'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #BAE6FD; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);">
+          <a href="/collections/all?filter.p.vendor=Neutrogena" style="display: block; position: relative; background: linear-gradient(135deg, #0A192F 0%, #1E3A8A 50%, #0F172A 100%); aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'neutrogena-logo.svg' | asset_url }}" alt="Neutrogena Dermatological Skincare" style="max-width: 85%; max-height: 75%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.92); color: #60A5FA; border: 1px solid rgba(59, 130, 246, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🔬 #1 Dermatologist Recommended
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F0F9FF;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'neutrogena-logo.svg' | asset_url }}" alt="Neutrogena" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #0F172A; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Neutrogena" style="color: #0F172A; text-decoration: none;">Neutrogena</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #475569; line-height: 1.4; margin: 0 0 14px;">
+              Clinical skincare formulated with dermatologists — Hydro Boost, Ultra Gentle Moisturizers &amp; Dry-Touch SPF 50+.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Neutrogena" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0F172A; color: #60A5FA; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Neutrogena</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Hamidi Brand Collection Card -->
+      {%- if collections['hamidi'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.08);">
+          <a href="/collections/all?filter.p.vendor=Hamidi" style="display: block; position: relative; background: linear-gradient(135deg, #1A120B 0%, #3C2A21 50%, #201610 100%); aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'hamidi-logo.svg' | asset_url }}" alt="Hamidi Luxury Oud by Armaf" style="max-width: 80%; max-height: 70%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4));" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(26, 18, 11, 0.92); color: #F5D061; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 Luxury Oud by Armaf
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #8B6F3E; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'hamidi-logo.svg' | asset_url }}" alt="Hamidi" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Hamidi" style="color: #1F1610; text-decoration: none;">Hamidi</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Dubai luxury haute perfumery, rich agarwood oud, velvety white musk &amp; nourishing body lotions by Armaf.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Hamidi" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1A120B; color: #F5D061; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Hamidi</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Himalaya Brand Collection Card -->
+      {%- if collections['himalaya'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(10, 54, 34, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Himalaya" style="display: block; position: relative; background: #0A3622; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'himalaya-collection-banner.jpg' | asset_url }}" alt="Himalaya Wellness Since 1930" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(10, 54, 34, 0.92); color: #52B788; border: 1px solid rgba(82, 183, 136, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🌿 Ayurvedic Science Since 1930
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #1B4332; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'himalaya-logo.png' | asset_url }}" alt="Himalaya" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Himalaya" style="color: #1F1610; text-decoration: none;">Himalaya</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Ayurvedic wellness, Purifying Neem Face Wash, Nourishing Skin Cream &amp; herbal body care.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Himalaya" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0A3622; color: #D8F3DC; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Himalaya</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Yardley London Brand Collection Card -->
+      {%- if collections['yardley'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(13, 27, 42, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Yardley" style="display: block; position: relative; background: #0D1B2A; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'yardley-collection-banner.jpg' | asset_url }}" alt="Yardley London Luxury Perfumery" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(13, 27, 42, 0.92); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 British Royal Perfumery
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #0D1B2A; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'yardley-logo.png' | asset_url }}" alt="Yardley London" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Yardley" style="color: #1F1610; text-decoration: none;">Yardley London</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              British heritage since 1770. Iconic English Lavender, English Rose, Gentleman colognes &amp; perfumed talcs.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Yardley" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0D1B2A; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Yardley</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- BoroPlus Brand Collection Card -->
+      {%- if collections['boroplus'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(14, 59, 36, 0.04);">
+          <a href="/collections/all?filter.p.vendor=BoroPlus" style="display: block; position: relative; background: #0E3B24; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'boroplus-collection-banner.jpg' | asset_url }}" alt="BoroPlus Ayurvedic Antiseptic Care" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(14, 59, 36, 0.92); color: #E09F3E; border: 1px solid rgba(224, 159, 62, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🌿 India's #1 Antiseptic Care
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #0E3B24; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'boroplus-logo.png' | asset_url }}" alt="BoroPlus" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=BoroPlus" style="color: #1F1610; text-decoration: none;">BoroPlus</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Ayurvedic antiseptic cream, Doodh Kesar deep moisture body lotion &amp; pure organic Aloe Vera gel.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=BoroPlus" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0E3B24; color: #E09F3E; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore BoroPlus</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Cadbury Brand Collection Card -->
+      {%- if collections['cadbury'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(45, 20, 87, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Cadbury" style="display: block; position: relative; background: #2D1457; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'cadbury-collection-banner.jpg' | asset_url }}" alt="Cadbury Celebrations Luxury Gifting" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(45, 20, 87, 0.92); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🍫 Celebrations &amp; Luxury Gifting
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #2D1457; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'cadbury-logo.png' | asset_url }}" alt="Cadbury" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Cadbury" style="color: #1F1610; text-decoration: none;">Cadbury</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Bournville est. 1824. Cadbury Celebrations gift hampers, Dairy Milk Silk chocolates &amp; sweet festive pairings.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Cadbury" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #2D1457; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Cadbury</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Dot & Key Brand Collection Card -->
+      {%- if collections['dot-and-key'] == blank and collections['dot-key'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #FBCFE8; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(230, 73, 128, 0.05);">
+          <a href="/collections/all?filter.p.vendor=Dot+%26+Key" style="display: block; position: relative; background: #FFF0F5; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-dot-and-key.jpg' | asset_url }}" alt="Dot &amp; Key" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'dot-and-key-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(230, 73, 128, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🌸 Fruit Active Skincare</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #FDF2F8;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #E64980; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'dot-and-key-logo.png' | asset_url }}" alt="Dot &amp; Key" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Dot+%26+Key" style="color: #1F1610; text-decoration: none;">Dot &amp; Key</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Fruit-forward active skincare, Cica calming gels, Vitamin C glow serums &amp; SPF 50 sunscreens.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Dot+%26+Key" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #E64980; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Dot &amp; Key</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Kay Beauty Brand Collection Card -->
+      {%- if collections['kay-beauty'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Kay+Beauty" style="display: block; position: relative; background: #1C1917; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-kay-beauty.png' | asset_url }}" alt="Kay Beauty" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'kay-beauty-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(28, 25, 23, 0.9); color: #D4A373; border: 1px solid rgba(212, 163, 115, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">✨ By Katrina Kaif</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4A373; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'kay-beauty-logo.png' | asset_url }}" alt="Kay Beauty" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Kay+Beauty" style="color: #1F1610; text-decoration: none;">Kay Beauty</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              High-performance, skincare-infused makeup designed to bridge high glamour with skin nourishment.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Kay+Beauty" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1C1917; color: #D4A373; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Kay Beauty</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Lakme Brand Collection Card -->
+      {%- if collections['lakme'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Lakme" style="display: block; position: relative; background: #18181B; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-lakme.jpg' | asset_url }}" alt="Lakmé" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'lakme-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(225, 29, 72, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">💄 Runway Cosmetics</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #E11D48; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'lakme-logo.png' | asset_url }}" alt="Lakmé" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Lakme" style="color: #1F1610; text-decoration: none;">Lakmé</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              India's pioneer in runway glamour, Lumi Cream, Peach Milk moisturizers &amp; 9 to 5 matte lipsticks.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Lakme" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #18181B; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Lakmé</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- L'Oreal Professionnel Brand Collection Card -->
+      {%- if collections['loreal-professionnel'] == blank and collections['loreal-pro'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=L%27Oreal+Professionnel" style="display: block; position: relative; background: #09090B; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-loreal-pro.jpg' | asset_url }}" alt="L'Oréal Professionnel Paris" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'loreal-pro-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(9, 9, 11, 0.9); color: #C5A059; border: 1px solid rgba(197, 160, 89, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">💇 Salon Haircare Paris</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'loreal-pro-logo.png' | asset_url }}" alt="L'Oréal Professionnel" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=L%27Oreal+Professionnel" style="color: #1F1610; text-decoration: none;">L'Oréal Professionnel</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Parisian salon expert formulations, Absolut Repair Molecular, Serie Expert &amp; Mythic Oil therapies.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=L%27Oreal+Professionnel" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #09090B; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore L'Oréal Pro</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Minimalist Brand Collection Card -->
+      {%- if collections['minimalist'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Minimalist" style="display: block; position: relative; background: #FAFAFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-minimalist.webp' | asset_url }}" alt="Minimalist" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'minimalist-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(24, 24, 27, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🧬 Active Science Formulations</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'minimalist-logo.png' | asset_url }}" alt="Minimalist" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Minimalist" style="color: #1F1610; text-decoration: none;">Minimalist</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Transparent active skincare, Niacinamide 10%, Salicylic Acid cleanser &amp; SPF 50 fluid sunscreens.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Minimalist" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #18181B; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Minimalist</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Cetaphil Brand Collection Card -->
+      {%- if collections['cetaphil'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #BAE6FD; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(3, 105, 161, 0.05);">
+          <a href="/collections/all?filter.p.vendor=Cetaphil" style="display: block; position: relative; background: #F0F9FF; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'banner-cetaphil.jpg' | asset_url }}" alt="Cetaphil Skincare" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'cetaphil-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(2, 132, 199, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">💧 #1 Dermatologist Recommended</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #E0F2FE;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'cetaphil-logo.png' | asset_url }}" alt="Cetaphil" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Cetaphil" style="color: #1F1610; text-decoration: none;">Cetaphil</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Gentle Skin Cleansers, Daily Advance Ultra Hydrating Lotions &amp; Restoraderm barrier skincare.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Cetaphil" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0284C7; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Cetaphil</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- MAC Cosmetics Brand Collection Card -->
+      {%- if collections['mac'] == blank and collections['mac-cosmetics'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=MAC" style="display: block; position: relative; background: #0A0A0A; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-mac.png' | asset_url }}" alt="M·A·C Cosmetics" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'mac-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(10, 10, 10, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🖤 Professional Artistry</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #1F1610; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'mac-logo.png' | asset_url }}" alt="M·A·C" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=MAC" style="color: #1F1610; text-decoration: none;">M·A·C Cosmetics</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Backstage trendsetters, Studio Fix Powder Plus Foundation, Prep + Prime &amp; Retro Matte lipsticks.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=MAC" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0A0A0A; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore M·A·C</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- L'Oreal Paris Brand Collection Card -->
+      {%- if collections['loreal-paris'] == blank and collections['loreal'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=L%27Oreal+Paris" style="display: block; position: relative; background: #18181B; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-loreal-paris.jpg' | asset_url }}" alt="L'Oréal Paris" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'loreal-paris-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(24, 24, 27, 0.9); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">👑 Parisian Glamour</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'loreal-paris-logo.png' | asset_url }}" alt="L'Oréal Paris" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=L%27Oreal+Paris" style="color: #1F1610; text-decoration: none;">L'Oréal Paris</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Revitalift 1.5% Hyaluronic Acid, Glycolic Bright Day Creams &amp; Infallible 24H matte foundations.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=L%27Oreal+Paris" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #18181B; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore L'Oréal Paris</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- e.l.f. Cosmetics Brand Collection Card -->
+      {%- if collections['elf'] == blank and collections['elf-cosmetics'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=e.l.f." style="display: block; position: relative; background: #18181B; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-elf.png' | asset_url }}" alt="e.l.f. Cosmetics" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'elf-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(24, 24, 27, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">✨ Clean Vegan Beauty</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'elf-logo.png' | asset_url }}" alt="e.l.f." style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=e.l.f." style="color: #1F1610; text-decoration: none;">e.l.f. Cosmetics</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Poreless Putty Primer, Halo Glow Liquid Filter &amp; Camo Concealer high-impact vegan essentials.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=e.l.f." style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #18181B; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore e.l.f.</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- The Ordinary Brand Collection Card -->
+      {%- if collections['the-ordinary'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=The+Ordinary" style="display: block; position: relative; background: #FAFAFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-the-ordinary.jpg' | asset_url }}" alt="The Ordinary" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'the-ordinary-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(24, 24, 27, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🧪 Clinical Chemistry</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'the-ordinary-logo.png' | asset_url }}" alt="The Ordinary" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=The+Ordinary" style="color: #1F1610; text-decoration: none;">The Ordinary</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Niacinamide 10% + Zinc 1%, Hyaluronic Acid 2% + B5, Glycolic Acid 7% &amp; AHA 30% Peeling Solution.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=The+Ordinary" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #18181B; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore The Ordinary</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Laneige Brand Collection Card -->
+      {%- if collections['laneige'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #BAE6FD; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(2, 132, 199, 0.05);">
+          <a href="/collections/all?filter.p.vendor=Laneige" style="display: block; position: relative; background: #F0FDF4; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-laneige.png' | asset_url }}" alt="Laneige" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'laneige-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(2, 132, 199, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">💧 Korean Water Science</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #E0F2FE;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'laneige-logo.png' | asset_url }}" alt="Laneige" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Laneige" style="color: #1F1610; text-decoration: none;">Laneige</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              World-acclaimed Lip Sleeping Mask, Water Sleeping Mask &amp; Water Bank Blue Hyaluronic deep moisture.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Laneige" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0284C7; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Laneige</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Charlotte Tilbury Brand Collection Card -->
+      {%- if collections['charlotte-tilbury'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Charlotte+Tilbury" style="display: block; position: relative; background: #3D1A24; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-charlotte-tilbury.jpg' | asset_url }}" alt="Charlotte Tilbury" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'charlotte-tilbury-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(61, 26, 36, 0.9); color: #C5A059; border: 1px solid rgba(197, 160, 89, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">👑 Hollywood Luxury</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'charlotte-tilbury-logo.png' | asset_url }}" alt="Charlotte Tilbury" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Charlotte+Tilbury" style="color: #1F1610; text-decoration: none;">Charlotte Tilbury</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Pillow Talk cult phenomenon, Airbrush Flawless Finish, Magic Cream &amp; red-carpet glow elixirs.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Charlotte+Tilbury" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #3D1A24; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Charlotte Tilbury</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Dove Brand Collection Card -->
+      {%- if collections['dove'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Dove" style="display: block; position: relative; background: #FFFFFF; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-dove.png' | asset_url }}" alt="Dove" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'dove-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(0, 53, 128, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🕊️ 1/4 Moisturizing Cream</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #003580; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'dove-logo.png' | asset_url }}" alt="Dove" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Dove" style="color: #1F1610; text-decoration: none;">Dove</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Deeply nourishing body washes, beauty moisture bars, exfoliating body polishes &amp; hair repair.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Dove" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #003580; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Dove</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Kerastase Brand Collection Card -->
+      {%- if collections['kerastase'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Kerastase" style="display: block; position: relative; background: #0F172A; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-kerastase.png' | asset_url }}" alt="Kérastase Paris" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'kerastase-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(15, 23, 42, 0.9); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">👑 Haute Coiffure Paris</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'kerastase-logo.png' | asset_url }}" alt="Kérastase" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Kerastase" style="color: #1F1610; text-decoration: none;">Kérastase</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Prestige hair ritual care, Elixir Ultime hair oils, Genesis anti-fall serums &amp; Nutritive masques.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Kerastase" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0F172A; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Kérastase</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Estee Lauder Brand Collection Card -->
+      {%- if collections['estee-lauder'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Estee+Lauder" style="display: block; position: relative; background: #021B38; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-estee-lauder.png' | asset_url }}" alt="Estée Lauder" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'estee-lauder-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(2, 27, 56, 0.9); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">👑 Advanced Night Repair</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'estee-lauder-logo.png' | asset_url }}" alt="Estée Lauder" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Estee+Lauder" style="color: #1F1610; text-decoration: none;">Estée Lauder</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Advanced Night Repair synchronized multi-recovery complex &amp; Double Wear stay-in-place liquid makeup.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Estee+Lauder" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #021B38; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Estée Lauder</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Love Beauty & Planet Brand Collection Card -->
+      {%- if collections['love-beauty-planet'] == blank and collections['love-beauty-and-planet'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #FECDD3; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(225, 29, 72, 0.05);">
+          <a href="/collections/all?filter.p.vendor=Love+Beauty+and+Planet" style="display: block; position: relative; background: #FDF4F5; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-love-beauty-planet.png' | asset_url }}" alt="Love Beauty and Planet" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'love-beauty-planet-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(225, 29, 72, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🌸 Eco-Conscious Botanicals</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #FFE4E6;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #E11D48; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'love-beauty-planet-logo.png' | asset_url }}" alt="Love Beauty &amp; Planet" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Love+Beauty+and+Planet" style="color: #1F1610; text-decoration: none;">Love Beauty &amp; Planet</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Murumuru butter &amp; rose body washes, coconut water hydration shampoos &amp; ethical vegan formulas.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Love+Beauty+and+Planet" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #E11D48; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Love Beauty</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Bath & Body Works Brand Collection Card -->
+      {%- if collections['bath-and-body-works'] == blank and collections['bath-body-works'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #BFDBFE; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(0, 45, 98, 0.05);">
+          <a href="/collections/all?filter.p.vendor=Bath+and+Body+Works" style="display: block; position: relative; background: #002D62; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'brand-bath-and-body-works.png' | asset_url }}" alt="Bath &amp; Body Works" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'bath-and-body-works-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(0, 45, 98, 0.9); color: #93C5FD; border: 1px solid rgba(147, 197, 253, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">✨ Fine Fragrance Mists</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #DBEAFE;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #002D62; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'bath-and-body-works-logo.png' | asset_url }}" alt="Bath &amp; Body Works" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Bath+and+Body+Works" style="color: #1F1610; text-decoration: none;">Bath &amp; Body Works</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Signature Fine Fragrance Mists, Into The Night, Warm Vanilla Sugar &amp; 24-hour ultra shea body lotions.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Bath+and+Body+Works" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #002D62; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Bath &amp; Body Works</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- SKIN1004 Madagascar Centella Brand Collection Card -->
+      {%- if collections['skin1004'] == blank and collections['centella'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=SKIN1004" style="display: block; position: relative; background: #FDFCFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'skin1004-centella-ampoule-100ml.png' | asset_url }}" alt="SKIN1004 Madagascar Centella" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300" onerror="this.onerror=null; this.src='{{ 'skin1004-centella-logo.png' | asset_url }}';">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(31, 22, 16, 0.88); color: #C5A059; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">🌿 100% Raw Centella</span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #8C6D2D; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'skin1004-centella-logo.png' | asset_url }}" alt="SKIN1004" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=SKIN1004" style="color: #1F1610; text-decoration: none;">SKIN1004 Centella</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Untouched Madagascar Centella Asiatica ampoules, soothing Hyalu-Cica sun serums &amp; barrier creams.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=SKIN1004" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1F1610; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore SKIN1004</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+
+
+      <!-- Gissah Brand Collection Card -->
+      {%- if collections['gissah'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Gissah" style="display: block; position: relative; background: #140E0A; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'gissah-collection-banner.jpg' | asset_url }}" alt="Gissah Parfums Kuwait" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(20, 14, 10, 0.92); color: #D4AF37; border: 1px solid rgba(212, 175, 55, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 Arabian Haute Parfumerie
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'gissah-logo.png' | asset_url }}" alt="Gissah" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Gissah" style="color: #1F1610; text-decoration: none;">Gissah</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Imperial Kuwaiti perfumes, rare Taif rose, Sava, Imperial Valley &amp; royal oud.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Gissah" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #140E0A; color: #D4AF37; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Gissah</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Marquis Brand Collection Card -->
+      {%- if collections['marquis'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Marquis" style="display: block; position: relative; background: #0B1320; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'marquis-collection-banner.jpg' | asset_url }}" alt="Parfums Rémy Marquis Paris" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(11, 19, 32, 0.92); color: #C5A059; border: 1px solid rgba(197, 160, 89, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🇫🇷 French Haute Perfumery
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'marquis-logo.png' | asset_url }}" alt="Marquis" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Marquis" style="color: #1F1610; text-decoration: none;">Marquis</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Legendary Paris cult perfumery, Marquis Pour Homme &amp; Marquis Pour Femme.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Marquis" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0B1320; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Marquis</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Calvin Klein Brand Collection Card -->
+      {%- if collections['calvin-klein'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Calvin+Klein" style="display: block; position: relative; background: #181818; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'calvin-klein-collection-banner.jpg' | asset_url }}" alt="Calvin Klein Fragrances" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(24, 24, 24, 0.92); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.4); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              🇺🇸 New York Designer Icons
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #1F1610; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'calvin-klein-logo.png' | asset_url }}" alt="Calvin Klein" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Calvin+Klein" style="color: #1F1610; text-decoration: none;">Calvin Klein</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Iconic modern American fragrance legends, CK One, Eternity, Euphoria &amp; Obsession.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Calvin+Klein" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #181818; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Calvin Klein</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Guess Brand Collection Card -->
+      {%- if collections['guess'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Guess" style="display: block; position: relative; background: #1C0A0E; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'guess-collection-banner.jpg' | asset_url }}" alt="Guess Fragrances" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(28, 10, 14, 0.92); color: #FFCDD2; border: 1px solid rgba(211, 47, 47, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              ✨ California Glamour
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #D32F2F; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'guess-logo.png' | asset_url }}" alt="Guess" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Guess" style="color: #1F1610; text-decoration: none;">Guess</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Playful, seductive California designer scents, Guess Seductive, 1981 &amp; Bella Vita.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Guess" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1C0A0E; color: #FFCDD2; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Guess</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Royale Brand Collection Card -->
+      {%- if collections['royale'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Royale" style="display: block; position: relative; background: #0A1828; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img src="{{ 'royale-collection-banner.jpg' | asset_url }}" alt="Royale Blue Parfums" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;" loading="lazy" width="400" height="300">
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(10, 24, 40, 0.92); color: #90E0EF; border: 1px solid rgba(0, 180, 216, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 Regal French-Oriental
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #00B4D8; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+              <img src="{{ 'royale-logo.png' | asset_url }}" alt="Royale" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Royale" style="color: #1F1610; text-decoration: none;">Royale</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              World-famous cult aquatic masterpiece, Royale Blue Pour Homme &amp; Royale Pour Femme.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Royale" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #0A1828; color: #90E0EF; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Royale</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- Gucci Brand Collection Card -->
+      {%- if collections['gucci'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=Gucci" style="display: block; position: relative; background: #121212; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ 'gucci-collection-banner.jpg' | asset_url }}"
+              alt="Gucci Luxury Italian Beauty &amp; Fragrance"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(18, 18, 18, 0.92); color: #C5A059; border: 1px solid rgba(197, 160, 89, 0.5); font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              👑 Italian Haute Perfumery
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">
+                LUSH BRAND COLLECTION
+              </span>
+              <img src="{{ 'gucci-logo.png' | asset_url }}" alt="Gucci" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=Gucci" style="color: #1F1610; text-decoration: none;">Gucci</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Iconic Italian haute couture perfumes, Gucci Bloom, Flora Gorgeous Gardenia &amp; luxury beauty.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=Gucci" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #121212; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore Gucci</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <!-- 3Q Beauty Brand Collection Card -->
+      {%- if collections['3q-beauty'] == blank and collections['3q'] == blank -%}
+        <div class="collection-luxury-card" style="background: #FFFFFF; border: 1.5px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+          <a href="/collections/all?filter.p.vendor=3Q+Beauty" style="display: block; position: relative; background: #FDFCFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+            <img
+              src="{{ '3q-rasasi-chastity-talc-powder-355ml.jpg' | asset_url }}"
+              alt="3Q Beauty Cosmetics"
+              style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+              loading="lazy"
+              width="400"
+              height="300"
+            >
+            <span style="position: absolute; top: 12px; left: 12px; background: rgba(230, 81, 120, 0.9); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+              💖 Chastity Perfumed Talc
+            </span>
+          </a>
+          <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <span style="font-size: 0.68rem; font-weight: 800; color: #E65178; text-transform: uppercase; letter-spacing: 0.05em;">
+                LUSH BRAND COLLECTION
+              </span>
+              <img src="{{ '3q-beauty-logo.png' | asset_url }}" alt="3Q Beauty" style="max-height: 22px; width: auto; object-fit: contain;">
+            </div>
+            <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+              <a href="/collections/all?filter.p.vendor=3Q+Beauty" style="color: #1F1610; text-decoration: none;">3Q Beauty</a>
+            </h3>
+            <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+              Ultra-fine luxury perfumed body talcs, Chastity fragrance collaboration &amp; cosmetics.
+            </p>
+            <div style="margin-top: auto;">
+              <a href="/collections/all?filter.p.vendor=3Q+Beauty" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #2B1121; color: #F8BBD0; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                <span>Explore 3Q Beauty</span>
+                <span>&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'frontpage' -%}
+          <div class="collection-luxury-card" style="background: #FFFFFF; border: 1px solid #EAE3DA; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; box-shadow: 0 4px 16px rgba(31, 22, 16, 0.04);">
+            <!-- Image Area -->
+            <a href="{{ collection.url }}" style="display: block; position: relative; background: #FDFCFA; aspect-ratio: 4/3; overflow: hidden; padding: 16px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+              {%- if collection.featured_image != blank -%}
+                <img
+                  src="{{ collection.featured_image | image_url: width: 600 }}"
+                  alt="{{ collection.title | escape }}"
+                  style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+                  loading="lazy"
+                  width="400"
+                  height="300"
+                >
+              {%- elsif collection.products.first.featured_image != blank -%}
+                <img
+                  src="{{ collection.products.first.featured_image | image_url: width: 600 }}"
+                  alt="{{ collection.title | escape }}"
+                  style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transition: transform 0.4s ease;"
+                  loading="lazy"
+                  width="400"
+                  height="300"
+                >
+              {%- else -%}
+                <div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; min-height:160px; background: linear-gradient(135deg, #FAF7F2 0%, #F5EFEB 100%); border-radius:8px; color: #8B6F3E; font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; text-align:center; padding: 20px;">✨ {{ collection.title | escape }}</div>
+              {%- endif -%}
+
+              <!-- Item Count Badge -->
+              <span style="position: absolute; top: 12px; left: 12px; background: rgba(31, 22, 16, 0.85); color: #FFFFFF; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; backdrop-filter: blur(4px);">
+                {{ collection.all_products_count }} {{ collection.all_products_count | pluralize: 'Item', 'Items' }}
+              </span>
+            </a>
+
+            <!-- Content Area -->
+            <div style="padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; border-top: 1px solid #F3EDE7;">
+              {%- assign col_title_lower = collection.title | downcase -%}
+              {%- if collection.handle == '3q-beauty' or collection.handle == '3q' or col_title_lower contains '3q' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #E65178; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ '3q-beauty-logo.png' | asset_url }}" alt="3Q Beauty" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'rasasi' or col_title_lower contains 'rasasi' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ 'rasasi-logo.png' | asset_url }}" alt="Rasasi Perfumes" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+                                                        {%- elsif collection.handle == 'versace' or col_title_lower contains 'versace' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'versace-logo.png' | asset_url }}" alt="Versace" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'nivea' or col_title_lower contains 'nivea' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #002B7F; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'nivea-logo.png' | asset_url }}" alt="Nivea" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'sanfe' or col_title_lower contains 'sanfe' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #BE123C; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'sanfe-logo.png' | asset_url }}" alt="Sanfe" style="max-height: 22px; width: auto; object-fit: contain;" onerror="this.onerror=null; this.src='{{ 'sanfe-logo.svg' | asset_url }}';">
+                </div>
+              {%- elsif collection.handle == 'neutrogena' or col_title_lower contains 'neutrogena' or col_title_lower contains 'nuetrogena' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'neutrogena-logo.svg' | asset_url }}" alt="Neutrogena" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'hamidi' or col_title_lower contains 'hamidi' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'hamidi-logo.svg' | asset_url }}" alt="Hamidi" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'himalaya' or col_title_lower contains 'himalaya' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #1B4332; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'himalaya-logo.png' | asset_url }}" alt="Himalaya" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'yardley' or col_title_lower contains 'yardley' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #0D1B2A; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'yardley-logo.png' | asset_url }}" alt="Yardley London" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'boroplus' or col_title_lower contains 'boroplus' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #0E3B24; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'boroplus-logo.png' | asset_url }}" alt="BoroPlus" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'cadbury' or col_title_lower contains 'cadbury' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #2D1457; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'cadbury-logo.png' | asset_url }}" alt="Cadbury" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'dot-and-key' or col_title_lower contains 'dot & key' or col_title_lower contains 'dot and key' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #E64980; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'dot-and-key-logo.png' | asset_url }}" alt="Dot &amp; Key" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'kay-beauty' or col_title_lower contains 'kay beauty' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4A373; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'kay-beauty-logo.png' | asset_url }}" alt="Kay Beauty" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'lakme' or col_title_lower contains 'lakme' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #E11D48; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'lakme-logo.png' | asset_url }}" alt="Lakmé" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'loreal-professionnel' or collection.handle == 'loreal-pro' or col_title_lower contains 'l\'oreal professionnel' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'loreal-pro-logo.png' | asset_url }}" alt="L'Oréal Professionnel" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'minimalist' or col_title_lower contains 'minimalist' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'minimalist-logo.png' | asset_url }}" alt="Minimalist" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'cetaphil' or col_title_lower contains 'cetaphil' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'cetaphil-logo.png' | asset_url }}" alt="Cetaphil" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'mac' or collection.handle == 'mac-cosmetics' or col_title_lower contains 'mac' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'mac-logo.png' | asset_url }}" alt="M·A·C" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'loreal-paris' or col_title_lower contains 'l\'oreal paris' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'loreal-paris-logo.png' | asset_url }}" alt="L'Oréal Paris" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'elf' or collection.handle == 'elf-cosmetics' or col_title_lower contains 'elf' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'elf-logo.png' | asset_url }}" alt="e.l.f." style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'the-ordinary' or col_title_lower contains 'the ordinary' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #18181B; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'the-ordinary-logo.png' | asset_url }}" alt="The Ordinary" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'laneige' or col_title_lower contains 'laneige' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #0284C7; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'laneige-logo.png' | asset_url }}" alt="Laneige" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'charlotte-tilbury' or col_title_lower contains 'charlotte tilbury' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'charlotte-tilbury-logo.png' | asset_url }}" alt="Charlotte Tilbury" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'dove' or col_title_lower contains 'dove' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #003580; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'dove-logo.png' | asset_url }}" alt="Dove" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'kerastase' or col_title_lower contains 'kerastase' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'kerastase-logo.png' | asset_url }}" alt="Kérastase" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'estee-lauder' or col_title_lower contains 'estee lauder' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'estee-lauder-logo.png' | asset_url }}" alt="Estée Lauder" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'love-beauty-planet' or collection.handle == 'love-beauty-and-planet' or col_title_lower contains 'love beauty' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #E11D48; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'love-beauty-planet-logo.png' | asset_url }}" alt="Love Beauty &amp; Planet" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'bath-and-body-works' or collection.handle == 'bath-body-works' or col_title_lower contains 'bath & body' or col_title_lower contains 'bath and body' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #002D62; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'bath-and-body-works-logo.png' | asset_url }}" alt="Bath &amp; Body Works" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'skin1004' or collection.handle == 'centella' or col_title_lower contains 'skin1004' or col_title_lower contains 'centella' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #8C6D2D; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'skin1004-centella-logo.png' | asset_url }}" alt="SKIN1004" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+
+
+              {%- elsif collection.handle == 'gissah' or col_title_lower contains 'gissah' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'gissah-logo.png' | asset_url }}" alt="Gissah" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'marquis' or col_title_lower contains 'marquis' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'marquis-logo.png' | asset_url }}" alt="Marquis" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'calvin-klein' or col_title_lower contains 'calvin' or col_title_lower contains 'kelvin' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #1F1610; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'calvin-klein-logo.png' | asset_url }}" alt="Calvin Klein" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'guess' or col_title_lower contains 'guess' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #D32F2F; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'guess-logo.png' | asset_url }}" alt="Guess" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'royale' or col_title_lower contains 'royale' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #00B4D8; text-transform: uppercase; letter-spacing: 0.05em;">LUSH BRAND COLLECTION</span>
+                  <img src="{{ 'royale-logo.png' | asset_url }}" alt="Royale" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'gucci' or col_title_lower contains 'gucci' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ 'gucci-logo.png' | asset_url }}" alt="Gucci" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'gliss' or col_title_lower contains 'gliss' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #E5A93C; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ 'gliss-logo.png' | asset_url }}" alt="Schwarzkopf Gliss" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'skin-cottage' or col_title_lower contains 'skin cottage' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #2D6A4F; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ 'skin-cottage-logo.png' | asset_url }}" alt="Skin Cottage" style="max-height: 22px; width: auto; object-fit: contain;">
+                </div>
+              {%- elsif collection.handle == 'syoss' or col_title_lower contains 'syoss' -%}
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                  <span style="font-size: 0.68rem; font-weight: 800; color: #1F1610; text-transform: uppercase; letter-spacing: 0.05em;">
+                    LUSH BRAND COLLECTION
+                  </span>
+                  <img src="{{ 'syoss-logo.svg' | asset_url }}" alt="Syoss" style="max-height: 20px; width: auto; object-fit: contain;">
+                </div>
+              {%- else -%}
+                <span style="font-size: 0.68rem; font-weight: 800; color: #C5A059; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px;">
+                  LUSH COLLECTION
+                </span>
+              {%- endif -%}
+              <h3 style="font-family: var(--font-serif); font-size: 1.15rem; font-weight: 800; color: #1F1610; margin: 0 0 6px; line-height: 1.3;">
+                <a href="{{ collection.url }}" style="color: #1F1610; text-decoration: none;">{{ collection.title }}</a>
+              </h3>
+              {%- if collection.description != blank -%}
+                <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                  {{ collection.description | strip_html }}
+                </p>
+              {%- else -%}
+                <p style="font-size: 0.78rem; color: #6E5E52; line-height: 1.4; margin: 0 0 14px;">
+                  Explore authentic beauty, cosmetics and accessories.
+                </p>
+              {%- endif -%}
+
+              <!-- Button -->
+              <div style="margin-top: auto;">
+                <a href="{{ collection.url }}" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 14px; background: #1F1610; color: #C5A059; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-radius: 8px; text-decoration: none; box-sizing: border-box; transition: all 0.2s ease;">
+                  <span>Explore Collection</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "All Collections & Departments"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subheading",
+      "default": "Explore our handpicked categories in-store in Nagpur or browse and order online."
+    }
+  ]
+}
+{% endschema %}

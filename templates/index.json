@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "badge_1": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "🛡️",
+            "title": "100% Genuine Brands",
+            "link": ""
+          }
+        },
+        "badge_2": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "📍",
+            "title": "Nagpur Store",
+            "link": ""
+          }
+        },
+        "badge_3": {
+          "type": "trust_badge",
+          "settings": {
+            "icon": "🚇",
+            "title": "Near Metro Pillar 213–214",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3"
+      ],
+      "settings": {
+        "show_promo_banner": false,
+        "promo_banner_image": "",
+        "promo_banner_link": "shopify://collections/all",
+        "promo_banner_alt": "Lush Beauty Mart Special Collection",
+        "badge_text": "📍 Nagpur Premier Store • Gandhi Nagar (Near Lad Sq.)",
+        "heading": "Beauty, Style & Everything You Love.",
+        "subheading": "Discover skincare, cosmetics, jewellery, handbags and accessories — all under one roof.",
+        "primary_cta_text": "Shop Collection",
+        "primary_cta_link": "/collections/all",
+        "secondary_cta_text": "📍 Visit Nagpur Store",
+        "secondary_cta_link": "#store-section",
+        "media_type": "video",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/0e4707b469534a0b9f141115690e6fe6.mp4",
+        "bg_color": "#faf7f2"
+      }
+    },
+    "trending_products": {
+      "type": "trending-products",
+      "settings": {
+        "enable_section": true,
+        "badge": "✨ Viral K-Beauty Range",
+        "title": "Trending Korean Skincare",
+        "subtitle": "Viral Korean skincare essentials — Anua, COSRX, Some By Mi & more straight to your doorstep.",
+        "collection": "korean-skincare",
+        "products_to_show": 8,
+        "show_filters": true,
+        "btn_text": "Explore All Korean Skincare",
+        "view_all_link": "/collections/korean-skincare"
+      }
+    },
+    "instagram_feed": {
+      "type": "instagram-feed",
+      "blocks": {
+        "reel_1": {
+          "type": "reel_item",
+          "settings": {
+            "media_type": "video",
+            "video_url": "https://res.cloudinary.com/hsg3gdjc/video/upload/v1792581960/Video-37769.mp4",
+            "label": "▶ Live Reel",
+            "caption": "Store walkthrough & exclusive beauty shopping at Nagpur store ✨",
+            "author": "@explore.with_shruti × @lushbeautymart",
+            "link": "https://www.instagram.com/reel/DcNv_khI90X/"
+          }
+        },
+        "reel_2": {
+          "type": "reel_item",
+          "settings": {
+            "media_type": "image",
+            "video_url": "",
+            "label": "✨ Trending Look",
+            "caption": "Bridal jewellery & cosmetics glamour look 💫",
+            "author": "@angelpeterr_ × @lushbeautymart",
+            "link": "https://www.instagram.com/lushbeautymart/"
+          }
+        },
+        "reel_3": {
+          "type": "reel_item",
+          "settings": {
+            "media_type": "image",
+            "video_url": "",
+            "label": "💎 In-Store Pick",
+            "caption": "Unboxing premium jewellery & cosmetics in-store 💎",
+            "author": "@lushbeautymart",
+            "link": "https://www.instagram.com/lushbeautymart/"
+          }
+        }
+      },
+      "block_order": [
+        "reel_1",
+        "reel_2",
+        "reel_3"
+      ],
+      "settings": {
+        "enable_section": true,
+        "badge": "📸 SOCIAL GALLERY",
+        "heading": "Follow @lushbeautymart",
+        "subheading": "Real unboxings, store walkthroughs, and beauty updates straight from our Nagpur showroom.",
+        "instagram_link": "https://www.instagram.com/lushbeautymart/",
+        "follow_btn_text": "Follow @lushbeautymart on Instagram"
+      }
+    },
+    "store_experience": {
+      "type": "store-experience",
+      "settings": {
+        "enable_section": true,
+        "badge": "🏬 Flagship Experience Center",
+        "heading": "Visit Lush Beauty Mart",
+        "text": "Explore our collection in-store and discover beauty, jewellery, handbags and accessories all in one place.",
+        "video_url": "https://res.cloudinary.com/hsg3gdjc/video/upload/v1792581960/Video-37769.mp4",
+        "store_name": "Lush Beauty Mart",
+        "area": "Gandhi Nagar, North Ambazari Road, Nagpur",
+        "open_status": "Open Today (10:30 AM - 9:00 PM)",
+        "address": "Below Hotel Maitrayee, Near Lad Square, Metro Station Pillar No. 213, 214, North Ambazari Road, Gandhi Nagar, Nagpur – 440 010",
+        "landmark": "Directly opposite Metro Station Pillar No. 213 & 214",
+        "timings": "Monday to Sunday: 10:30 AM – 9:00 PM (All 7 Days Open)",
+        "phone": "9119595951",
+        "whatsapp": "919119595951",
+        "map_link": "https://www.google.com/maps?gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIPCAEQLhgNGK8BGMcBGIAEMgkIAhAAGA0YgAQyCAgDEAAYDRgeMg0IBBAAGIYDGIAEGIoFMg0IBRAAGIYDGIAEGIoFMg0IBhAAGIYDGIAEGIoF0gEIODcyMWowajeoAgiwAgHxBUSNT5NUQLVt&um=1&ie=UTF-8&fb=1&gl=in&sa=X&geocode=KfmxprcLwdQ7MfQXF1KT_sWW&daddr=pillar+no.+213,+214,+N+Ambazari+Rd,+below+Hotel+Maitrayee,+near+LAD+Metro+station,+Gandhi+Nagar,+Nagpur,+Maharashtra+440010",
+        "call_btn_text": "📞 Call Store",
+        "whatsapp_btn_text": "💬 WhatsApp Us",
+        "directions_btn_text": "🧭 Get Directions"
+      }
+    }
+  },
+  "order": [
+    "hero_banner",
+    "trending_products",
+    "instagram_feed",
+    "store_experience"
+  ]
+}

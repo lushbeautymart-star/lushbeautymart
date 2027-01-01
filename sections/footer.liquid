@@ -1,0 +1,370 @@
+<footer class="lush-footer">
+  <!-- Top Gold Border Accent -->
+  <div class="footer-gold-bar"></div>
+
+  <div class="page-width">
+    <!-- Top Highlights Bar -->
+    <div class="footer-perks-grid">
+      <div class="footer-perk-item">
+        <span class="perk-icon">📍</span>
+        <div>
+          <strong>Nagpur Store</strong>
+          <p>Gandhi Nagar, Lad Square</p>
+        </div>
+      </div>
+      <div class="footer-perk-item">
+        <span class="perk-icon">🛡️</span>
+        <div>
+          <strong>100% Genuine</strong>
+          <p>Authentic Brands Only</p>
+        </div>
+      </div>
+      <div class="footer-perk-item">
+        <span class="perk-icon">🚚</span>
+        <div>
+          <strong>Nagpur & Pan India</strong>
+          <p>Fast doorstep delivery</p>
+        </div>
+      </div>
+      <div class="footer-perk-item">
+        <span class="perk-icon">⏰</span>
+        <div>
+          <strong>Open 7 Days</strong>
+          <p>10:30 AM to 9:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIP Special Discount Newsletter Subscription Box -->
+    <div class="footer-newsletter-card">
+      <div class="newsletter-content-wrap">
+        <div class="newsletter-text-col">
+          <span class="newsletter-badge">🎁 VIP BEAUTY CLUB</span>
+          <h3 class="newsletter-title">Get Special Discounts in Your Inbox</h3>
+          <p class="newsletter-subtitle">Subscribe for secret flash sales, exclusive discount codes & new luxury brand arrivals delivered straight to your email.</p>
+        </div>
+        <div class="newsletter-form-col">
+          {%- form 'customer', id: 'FooterNewsletterForm', class: 'footer-newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter, vip_discount">
+            {%- if form.posted_successfully? -%}
+              <div class="newsletter-success-msg">
+                <span>🎉 <strong>Thank you!</strong> You are now subscribed. Check your email for special discount offers!</span>
+              </div>
+            {%- else -%}
+              <div class="newsletter-input-group">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  id="FooterNewsletterEmail"
+                  class="newsletter-input"
+                  placeholder="Enter your email address..."
+                  value="{{ form.email }}"
+                  aria-label="Email address for special discounts"
+                  required
+                  autocomplete="email"
+                >
+                <button type="submit" class="btn-newsletter-submit" aria-label="Send special offers to email">
+                  <span>Send Offer →</span>
+                </button>
+              </div>
+              {%- if form.errors -%}
+                <div class="newsletter-error-msg">
+                  <span>{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</span>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+          <p class="newsletter-privacy-note">🔒 100% Privacy. No spam, only genuine beauty deals & exclusive offers.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer Links Grid -->
+    <div class="footer-main-grid">
+      <!-- Col 1: Brand Info & Social -->
+      <div class="footer-brand-col">
+        <div class="footer-brand-header">
+          {%- if section.settings.logo != blank -%}
+            <img
+              src="{{ section.settings.logo | image_url: width: 160 }}"
+              alt="{{ section.settings.store_title | default: shop.name | escape }}"
+              class="footer-logo-img"
+              width="{{ section.settings.logo_width | default: 44 }}"
+              height="{{ section.settings.logo_width | default: 44 }}"
+            >
+          {%- else -%}
+            <div class="footer-logo-svg-fallback" style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #C5A059 0%, #8B6F3E 100%); display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 800; font-family: 'Playfair Display', Georgia, serif; font-size: 16px; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25);">LBM</div>
+          {%- endif -%}
+          <div>
+            <div class="brand-wordmark">
+              <span class="wordmark-bold text-cream">{{ section.settings.store_title | default: "LUSH BEAUTY MART" }}</span>
+            </div>
+            {%- if section.settings.store_tagline != blank -%}
+              <p class="brand-quote" style="margin: 0;">“{{ section.settings.store_tagline }}”</p>
+            {%- endif -%}
+          </div>
+        </div>
+        <p class="brand-summary" style="margin-top: 12px;">
+          {{ section.settings.description | default: "Nagpur’s premier luxury destination for genuine skincare, high-definition cosmetics, authentic artificial jewellery, designer handbags, and beauty accessories." }}
+        </p>
+
+        <div class="footer-social-wrap">
+          <span class="social-heading">Follow Us Online</span>
+          <div class="social-icons-row">
+            {%- assign insta_url = section.settings.instagram_link | default: settings.social_instagram_link | default: 'https://instagram.com/lushbeautymart' -%}
+            <a href="{{ insta_url }}" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+            {%- assign fb_url = section.settings.facebook_link | default: settings.social_facebook_link | default: 'https://facebook.com' -%}
+            <a href="{{ fb_url }}" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+              </svg>
+            </a>
+            {%- assign wa_phone = section.settings.whatsapp | default: settings.store_whatsapp | default: '919119595951' -%}
+            <a href="https://wa.me/{{ wa_phone }}" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+              </svg>
+            </a>
+            <a href="https://whatsapp.com/channel/0029Vb6NqZe1dAw9kWq34L1b" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-wa-channel" aria-label="VIP WhatsApp Channel" title="Join VIP WhatsApp Channel" style="background: rgba(37, 211, 102, 0.18); border: 1px solid #25D366; color: #25D366; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">VIP</a>
+            <a href="https://share.google/sWmPw0Ml2x1f3NPjo" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-google" aria-label="Google Review" title="Rate Nagpur Store on Google" style="background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center;"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 2: Categories -->
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Collections</h4>
+        <ul class="footer-links-list">
+          {%- assign cat_menu = linklists[section.settings.menu_categories] -%}
+          {%- if cat_menu != blank and cat_menu.links.size > 0 -%}
+            {%- for link in cat_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- elsif collections.size > 0 -%}
+            {%- assign coll_count = 0 -%}
+            {%- for col in collections -%}
+              {%- unless col.handle == 'frontpage' or col.handle == 'all' -%}
+                {%- assign coll_count = coll_count | plus: 1 -%}
+                {%- if coll_count <= 5 -%}
+                  <li><a href="{{ col.url }}">{{ col.title }}</a></li>
+                {%- endif -%}
+              {%- endunless -%}
+            {%- endfor -%}
+            <li><a href="/collections/all" class="text-gold">✨ All Collections →</a></li>
+          {%- else -%}
+            <li><a href="/collections/all">Skincare & Serums</a></li>
+            <li><a href="/collections/all">Cosmetics & Makeup</a></li>
+            <li><a href="/collections/all">Handbags & Slings</a></li>
+            <li><a href="/collections/all">Hair Care Rituals</a></li>
+            <li><a href="/collections/all" class="text-gold">✨ All Collections →</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <!-- Col 3: Customer Care & Policies -->
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Customer Care</h4>
+        <ul class="footer-links-list">
+          <li><a href="https://share.google/sWmPw0Ml2x1f3NPjo" target="_blank" rel="noopener noreferrer" style="color: #F59E0B; font-weight: 700;">⭐ Rate Nagpur Store on Google</a></li>
+          <li><a href="/pages/connect" style="color: #C5A059; font-weight: 700;">✨ In-Store Review & Social Hub</a></li>
+          <li><a href="{% if customer %}/account{% else %}/account/login{% endif %}" style="color: #FFFDF9; font-weight: 700;">📦 My Orders & Account</a></li>
+          <li><a href="/pages/track-order" style="color: #C5A059; font-weight: 700;">🚚 Track Your Order</a></li>
+          <li><a href="/pages/contact">Contact Us & Support</a></li>
+          <li><a href="/pages/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/pages/terms-of-service">Terms of Service</a></li>
+          <li><a href="/pages/refund-policy">Refund & Return Policy</a></li>
+          <li><a href="/pages/shipping-policy">Shipping & Delivery Policy</a></li>
+          <li><a href="https://wa.me/919119595951" target="_blank" rel="noopener noreferrer">💬 WhatsApp Helpdesk ↗</a></li>
+          <li><a href="https://sevasurgicalsanddrugs.vercel.app/" target="_blank" rel="noopener noreferrer" style="color: #10B981; font-weight: 700;">🏥 Seva Surgicals & Pharmacy ↗</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Customer Support & Nagpur Physical Store -->
+      <div class="footer-address-col">
+        <h4 class="footer-col-title">Customer Support & Store</h4>
+        <div class="footer-address-block">
+          <p class="footer-store-name"><strong>Lush Beauty Mart</strong> (Nagpur Flagship)</p>
+          <p class="footer-address-text">
+            Below Hotel Maitrayee, Near Lad Square,<br>
+            Metro Pillar No. 213 & 214, North Ambazari Road,<br>
+            Gandhi Nagar, Nagpur – 440 010
+          </p>
+          <p class="footer-contact-item">
+            📞 <a href="tel:9119595951">+91 91195 95951</a>
+          </p>
+          <p class="footer-contact-item">
+            💬 <a href="https://wa.me/919119595951" target="_blank" rel="noopener noreferrer">WhatsApp: +91 91195 95951</a>
+          </p>
+          <p class="footer-contact-item">
+            ✉️ <a href="mailto:info.lushbeauty@gmail.com">info.lushbeauty@gmail.com</a>
+          </p>
+          <p class="footer-timings-text">
+            ⏰ Mon – Sun: 10:30 AM – 9:00 PM (All 7 Days)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================
+         IDEA 1: UNIFIED DUAL TRUST & LOGISTICS SHOWCASE
+         Merges Official Shadowfax Partner + 100% Secure Payments
+         ========================================================== -->
+    <div class="footer-unified-trust-section">
+      <div class="unified-trust-grid">
+
+        <!-- 1. Left Card: Official Logistics Partner (Shadowfax) -->
+        <div class="unified-trust-card trust-card-logistics">
+          <div class="trust-card-header">
+            <span class="trust-card-badge">🚚 OFFICIAL EXPRESS LOGISTICS</span>
+            <span class="trust-card-partner-name">Shadowfax 360 Network</span>
+          </div>
+          <div class="trust-card-body">
+            <div class="trust-logo-box" title="Shadowfax Technologies Official Delivery Partner">
+              {% render 'payment-trust-badges', type: 'shadowfax' %}
+            </div>
+            <div class="trust-perks-row">
+              <span class="trust-perk-chip">✓ Same-Day Nagpur Dispatch</span>
+              <span class="trust-perk-chip">✓ Live GPS Rider Tracking</span>
+              <span class="trust-perk-chip">✓ 100% Insured Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Right Card: 100% Secure Payments (UPI, Cards, COD) -->
+        <div class="unified-trust-card trust-card-payments">
+          <div class="trust-card-header">
+            <span class="trust-card-badge">🛡️ 100% SECURE CHECKOUT</span>
+            <span class="trust-card-partner-name">256-Bit Encrypted Payments</span>
+          </div>
+          <div class="trust-card-body">
+            <div class="trust-payments-badges-wrap">
+              <div class="trust-pay-badge" title="UPI">
+                {% render 'payment-trust-badges', type: 'upi' %}
+              </div>
+              <div class="trust-pay-badge" title="Google Pay">
+                {% render 'payment-trust-badges', type: 'gpay' %}
+              </div>
+              <div class="trust-pay-badge" title="PhonePe">
+                {% render 'payment-trust-badges', type: 'phonepe' %}
+              </div>
+              <div class="trust-pay-badge" title="Paytm">
+                {% render 'payment-trust-badges', type: 'paytm' %}
+              </div>
+              <div class="trust-pay-badge" title="Visa">
+                {% render 'payment-trust-badges', type: 'visa' %}
+              </div>
+              <div class="trust-pay-badge" title="Mastercard">
+                {% render 'payment-trust-badges', type: 'mastercard' %}
+              </div>
+              <div class="trust-pay-badge" title="RuPay">
+                {% render 'payment-trust-badges', type: 'rupay' %}
+              </div>
+              <div class="trust-pay-badge trust-cod-chip" title="Cash on Delivery">
+                <span>💵 CASH ON DELIVERY</span>
+              </div>
+            </div>
+              <div class="trust-pay-badge trust-cod-chip" title="Cash on Delivery">
+                <span>💵 CASH ON DELIVERY</span>
+              </div>
+            </div>
+            <div class="trust-perks-row">
+              <span class="trust-perk-chip">🔒 256-Bit SSL Protected</span>
+              <span class="trust-perk-chip">⚡ Instant UPI & Cards</span>
+              <span class="trust-perk-chip">💵 Zero Extra COD Fees</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer Brand Logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo Max Width",
+      "default": 44
+    },
+    {
+      "type": "text",
+      "id": "store_title",
+      "label": "Store Name",
+      "default": "LUSH BEAUTY MART"
+    },
+    {
+      "type": "text",
+      "id": "store_tagline",
+      "label": "Store Tagline",
+      "default": "Where Beauty Meets Quality"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Store Description",
+      "default": "Nagpur’s premier luxury destination for genuine dermatological skincare, cosmetics, designer handbags, fragrances, and beauty accessories."
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Physical Address",
+      "default": "Below Hotel Maitrayee, Near Lad Square,\nMetro Pillar No. 213, 214,\nNorth Ambazari Road, Gandhi Nagar,\nNagpur – 440 010"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone Number",
+      "default": "9119595951"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp",
+      "label": "WhatsApp Number",
+      "default": "919119595951"
+    },
+    {
+      "type": "url",
+      "id": "instagram_link",
+      "label": "Instagram Link"
+    },
+    {
+      "type": "url",
+      "id": "facebook_link",
+      "label": "Facebook Link"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_categories",
+      "label": "Categories Menu (Optional)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_support",
+      "label": "Customer Support Menu (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright Text",
+      "default": "Lush Beauty Mart. All Rights Reserved."
+    }
+  ]
+}
+{% endschema %}
